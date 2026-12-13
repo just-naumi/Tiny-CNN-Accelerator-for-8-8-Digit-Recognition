@@ -30,6 +30,10 @@ reg signed [7:0] value_0;
 reg signed [7:0] value_1;
 reg signed [7:0] value_2;
 reg signed [7:0] value_3;
+
+reg signed [7:0] pair_max_0;
+reg signed [7:0] pair_max_1;
+
 reg signed [7:0] maximum_value;
 
 assign in_ready  = (state == STATE_COLLECT);
@@ -192,21 +196,38 @@ end
 
 
 // ============================================================
-// SIGNED 2x2 MAXIMUM
+// BALANCED SIGNED 2x2 MAXIMUM
+//
+// Level 1:
+//   pair_max_0 = max(value_0, value_1)
+//   pair_max_1 = max(value_2, value_3)
+//
+// Level 2:
+//   maximum_value = max(pair_max_0, pair_max_1)
+//
+// Three comparators total, two logic levels.
 // ============================================================
 
 always @(*) begin
 
-    maximum_value = value_0;
+    // First comparator level
 
-    if (value_1 > maximum_value)
-        maximum_value = value_1;
+    if (value_0 > value_1)
+        pair_max_0 = value_0;
+    else
+        pair_max_0 = value_1;
 
-    if (value_2 > maximum_value)
-        maximum_value = value_2;
+    if (value_2 > value_3)
+        pair_max_1 = value_2;
+    else
+        pair_max_1 = value_3;
 
-    if (value_3 > maximum_value)
-        maximum_value = value_3;
+    // Second comparator level
+
+    if (pair_max_0 > pair_max_1)
+        maximum_value = pair_max_0;
+    else
+        maximum_value = pair_max_1;
 
 end
 

@@ -1,0 +1,39 @@
+
+========================================
+       MAXPOOL REGRESSION TEST
+========================================
+Images          : 360
+Inputs / image  : 72
+Outputs / image : 18
+Total inputs    : 25920
+Total outputs   : 6480
+----------------------------------------
+Input progress: 50 / 360 images sent
+Progress: 1000 / 6480 outputs checked
+Input progress: 100 / 360 images sent
+Progress: 2000 / 6480 outputs checked
+Input progress: 150 / 360 images sent
+Progress: 3000 / 6480 outputs checked
+Input progress: 200 / 360 images sent
+Progress: 4000 / 6480 outputs checked
+Input progress: 250 / 360 images sent
+Progress: 5000 / 6480 outputs checked
+Input progress: 300 / 360 images sent
+Progress: 6000 / 6480 outputs checked
+Input progress: 350 / 360 images sent
+
+========================================
+         MAXPOOL TEST SUMMARY
+========================================
+Total inputs sent       : 25920 / 25920
+Golden outputs checked  : 6480 / 6480
+Total errors            : 0
+Backpressure events     : 18363
+Backpressure errors     : 0
+Simulation cycles       : 76324
+----------------------------------------
+MAXPOOL REGRESSION: PASS
+Golden model comparison: PASS
+Output index ordering: PASS
+Valid/ready backpressure: PASS
+========================================

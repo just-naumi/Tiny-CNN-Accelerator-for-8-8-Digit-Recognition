@@ -1,0 +1,463 @@
+
+-- Running command `
+read_verilog -sv rtl/max_pool.sv
+hierarchy -check -top max_pool
+proc
+opt
+check
+stat -width
+' --
+
+1. Executing Verilog-2005 frontend: rtl/max_pool.sv
+Parsing SystemVerilog input from `rtl/max_pool.sv' to AST representation.
+Generating RTLIL representation for module `\max_pool'.
+Warning: Replacing memory \activation_buffer with list of registers. See rtl/max_pool.sv:256
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \max_pool
+
+2.2. Analyzing design hierarchy..
+Top module:  \max_pool
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/max_pool.sv:239$9 in module max_pool.
+Marked 5 switch rules as full_case in process $proc$rtl/max_pool.sv:239$9 in module max_pool.
+Marked 3 switch rules as full_case in process $proc$rtl/max_pool.sv:211$5 in module max_pool.
+Marked 1 switch rules as full_case in process $proc$rtl/max_pool.sv:51$4 in module max_pool.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_INIT pass (extract init attributes).
+
+3.4. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+
+3.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+     1/85: $4$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_ADDR[6:0]$21
+     2/85: $4$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_DATA[7:0]$22
+     3/85: $3$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_DATA[7:0]$19
+     4/85: $3$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_ADDR[6:0]$18
+     5/85: $2$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_DATA[7:0]$16
+     6/85: $2$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_ADDR[6:0]$15
+     7/85: $1$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_DATA[7:0]$14
+     8/85: $1$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_ADDR[6:0]$13
+     9/85: $0$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_DATA[7:0]$11
+    10/85: $0$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_ADDR[6:0]$10
+    11/85: $0\activation_buffer[71][7:0]
+    12/85: $0\activation_buffer[70][7:0]
+    13/85: $0\activation_buffer[69][7:0]
+    14/85: $0\activation_buffer[68][7:0]
+    15/85: $0\activation_buffer[67][7:0]
+    16/85: $0\activation_buffer[66][7:0]
+    17/85: $0\activation_buffer[65][7:0]
+    18/85: $0\activation_buffer[64][7:0]
+    19/85: $0\activation_buffer[63][7:0]
+    20/85: $0\activation_buffer[62][7:0]
+    21/85: $0\activation_buffer[61][7:0]
+    22/85: $0\activation_buffer[60][7:0]
+    23/85: $0\activation_buffer[59][7:0]
+    24/85: $0\activation_buffer[58][7:0]
+    25/85: $0\activation_buffer[57][7:0]
+    26/85: $0\activation_buffer[56][7:0]
+    27/85: $0\activation_buffer[55][7:0]
+    28/85: $0\activation_buffer[54][7:0]
+    29/85: $0\activation_buffer[53][7:0]
+    30/85: $0\activation_buffer[52][7:0]
+    31/85: $0\activation_buffer[51][7:0]
+    32/85: $0\activation_buffer[50][7:0]
+    33/85: $0\activation_buffer[49][7:0]
+    34/85: $0\activation_buffer[48][7:0]
+    35/85: $0\activation_buffer[47][7:0]
+    36/85: $0\activation_buffer[46][7:0]
+    37/85: $0\activation_buffer[45][7:0]
+    38/85: $0\activation_buffer[44][7:0]
+    39/85: $0\activation_buffer[43][7:0]
+    40/85: $0\activation_buffer[42][7:0]
+    41/85: $0\activation_buffer[41][7:0]
+    42/85: $0\activation_buffer[40][7:0]
+    43/85: $0\activation_buffer[39][7:0]
+    44/85: $0\activation_buffer[38][7:0]
+    45/85: $0\activation_buffer[37][7:0]
+    46/85: $0\activation_buffer[36][7:0]
+    47/85: $0\activation_buffer[35][7:0]
+    48/85: $0\activation_buffer[34][7:0]
+    49/85: $0\activation_buffer[33][7:0]
+    50/85: $0\activation_buffer[32][7:0]
+    51/85: $0\activation_buffer[31][7:0]
+    52/85: $0\activation_buffer[30][7:0]
+    53/85: $0\activation_buffer[29][7:0]
+    54/85: $0\activation_buffer[28][7:0]
+    55/85: $0\activation_buffer[27][7:0]
+    56/85: $0\activation_buffer[26][7:0]
+    57/85: $0\activation_buffer[25][7:0]
+    58/85: $0\activation_buffer[24][7:0]
+    59/85: $0\activation_buffer[23][7:0]
+    60/85: $0\activation_buffer[22][7:0]
+    61/85: $0\activation_buffer[21][7:0]
+    62/85: $0\activation_buffer[20][7:0]
+    63/85: $0\activation_buffer[19][7:0]
+    64/85: $0\activation_buffer[18][7:0]
+    65/85: $0\activation_buffer[17][7:0]
+    66/85: $0\activation_buffer[16][7:0]
+    67/85: $0\activation_buffer[15][7:0]
+    68/85: $0\activation_buffer[14][7:0]
+    69/85: $0\activation_buffer[13][7:0]
+    70/85: $0\activation_buffer[12][7:0]
+    71/85: $0\activation_buffer[11][7:0]
+    72/85: $0\activation_buffer[10][7:0]
+    73/85: $0\activation_buffer[9][7:0]
+    74/85: $0\activation_buffer[8][7:0]
+    75/85: $0\activation_buffer[7][7:0]
+    76/85: $0\activation_buffer[6][7:0]
+    77/85: $0\activation_buffer[5][7:0]
+    78/85: $0\activation_buffer[4][7:0]
+    79/85: $0\activation_buffer[3][7:0]
+    80/85: $0\activation_buffer[2][7:0]
+    81/85: $0\activation_buffer[1][7:0]
+    82/85: $0\activation_buffer[0][7:0]
+    83/85: $0\output_count[4:0]
+    84/85: $0\input_count[6:0]
+    85/85: $0\state[0:0]
+Creating decoders for process `\max_pool.$proc$rtl/max_pool.sv:211$5'.
+     1/6: $1\maximum_value[7:0]
+     2/6: $1\pair_max_1[7:0]
+     3/6: $1\pair_max_0[7:0]
+     4/6: $0\maximum_value[7:0]
+     5/6: $0\pair_max_1[7:0]
+     6/6: $0\pair_max_0[7:0]
+Creating decoders for process `\max_pool.$proc$rtl/max_pool.sv:51$4'.
+     1/8: $1\value_3[7:0]
+     2/8: $1\value_2[7:0]
+     3/8: $1\value_1[7:0]
+     4/8: $1\value_0[7:0]
+     5/8: $0\value_3[7:0]
+     6/8: $0\value_2[7:0]
+     7/8: $0\value_1[7:0]
+     8/8: $0\value_0[7:0]
+
+3.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\max_pool.\pair_max_0' from process `\max_pool.$proc$rtl/max_pool.sv:211$5'.
+No latch inferred for signal `\max_pool.\pair_max_1' from process `\max_pool.$proc$rtl/max_pool.sv:211$5'.
+No latch inferred for signal `\max_pool.\maximum_value' from process `\max_pool.$proc$rtl/max_pool.sv:211$5'.
+No latch inferred for signal `\max_pool.\value_0' from process `\max_pool.$proc$rtl/max_pool.sv:51$4'.
+No latch inferred for signal `\max_pool.\value_1' from process `\max_pool.$proc$rtl/max_pool.sv:51$4'.
+No latch inferred for signal `\max_pool.\value_2' from process `\max_pool.$proc$rtl/max_pool.sv:51$4'.
+No latch inferred for signal `\max_pool.\value_3' from process `\max_pool.$proc$rtl/max_pool.sv:51$4'.
+
+3.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\max_pool.\state' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $adff cell `$procdff$3538' with positive edge clock and negative level reset.
+Creating register for signal `\max_pool.\input_count' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $adff cell `$procdff$3539' with positive edge clock and negative level reset.
+Creating register for signal `\max_pool.\output_count' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $adff cell `$procdff$3540' with positive edge clock and negative level reset.
+Creating register for signal `\max_pool.\activation_buffer[0]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3541' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[1]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3542' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[2]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3543' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[3]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3544' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[4]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3545' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[5]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3546' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[6]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3547' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[7]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3548' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[8]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3549' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[9]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3550' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[10]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3551' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[11]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3552' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[12]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3553' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[13]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3554' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[14]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3555' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[15]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3556' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[16]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3557' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[17]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3558' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[18]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3559' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[19]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3560' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[20]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3561' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[21]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3562' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[22]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3563' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[23]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3564' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[24]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3565' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[25]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3566' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[26]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3567' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[27]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3568' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[28]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3569' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[29]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3570' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[30]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3571' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[31]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3572' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[32]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3573' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[33]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3574' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[34]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3575' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[35]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3576' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[36]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3577' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[37]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3578' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[38]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3579' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[39]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3580' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[40]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3581' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[41]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3582' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[42]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3583' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[43]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3584' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[44]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3585' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[45]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3586' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[46]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3587' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[47]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3588' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[48]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3589' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[49]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3590' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[50]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3591' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[51]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3592' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[52]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3593' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[53]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3594' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[54]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3595' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[55]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3596' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[56]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3597' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[57]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3598' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[58]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3599' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[59]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3600' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[60]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3601' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[61]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3602' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[62]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3603' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[63]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3604' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[64]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3605' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[65]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3606' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[66]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3607' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[67]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3608' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[68]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3609' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[69]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3610' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[70]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3611' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[71]' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $dff cell `$procdff$3612' with positive edge clock.
+Creating register for signal `\max_pool.$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_ADDR' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $adff cell `$procdff$3613' with positive edge clock and negative level reset.
+Creating register for signal `\max_pool.$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:256$1_DATA' using process `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+  created $adff cell `$procdff$3614' with positive edge clock and negative level reset.
+
+3.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\max_pool.$proc$rtl/max_pool.sv:239$9'.
+Removing empty process `max_pool.$proc$rtl/max_pool.sv:239$9'.
+Found and cleaned up 3 empty switches in `\max_pool.$proc$rtl/max_pool.sv:211$5'.
+Removing empty process `max_pool.$proc$rtl/max_pool.sv:211$5'.
+Found and cleaned up 1 empty switch in `\max_pool.$proc$rtl/max_pool.sv:51$4'.
+Removing empty process `max_pool.$proc$rtl/max_pool.sv:51$4'.
+Cleaned up 11 empty switches.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module max_pool.
+<suppressed ~164 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\max_pool'.
+<suppressed ~408 debug messages>
+Removed a total of 136 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \max_pool..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$3441: \state -> 1'0
+      Replacing known input bits on port A of cell $procmux$3439: \state -> 1'1
+      Replacing known input bits on port A of cell $procmux$3437: \state -> 1'1
+      Replacing known input bits on port A of cell $procmux$3446: \state -> 1'0
+      Replacing known input bits on port A of cell $procmux$3444: \state -> 1'0
+  Analyzing evaluation results.
+    dead port 1/3 on $pmux $procmux$61.
+    dead port 2/3 on $pmux $procmux$61.
+    dead port 3/3 on $pmux $procmux$61.
+    dead port 1/3 on $pmux $procmux$58.
+    dead port 2/3 on $pmux $procmux$58.
+    dead port 3/3 on $pmux $procmux$58.
+    dead port 1/2 on $mux $procmux$56.
+    dead port 2/2 on $mux $procmux$56.
+    dead port 1/2 on $mux $procmux$54.
+    dead port 2/2 on $mux $procmux$54.
+    dead port 1/2 on $mux $procmux$50.
+    dead port 2/2 on $mux $procmux$50.
+    dead port 1/2 on $mux $procmux$48.
+    dead port 2/2 on $mux $procmux$48.
+    dead port 1/2 on $mux $procmux$44.
+    dead port 2/2 on $mux $procmux$44.
+    dead port 1/2 on $mux $procmux$42.
+    dead port 2/2 on $mux $procmux$42.
+    dead port 1/2 on $mux $procmux$40.
+    dead port 2/2 on $mux $procmux$40.
+    dead port 1/2 on $mux $procmux$35.
+    dead port 2/2 on $mux $procmux$35.
+    dead port 1/2 on $mux $procmux$33.
+    dead port 2/2 on $mux $procmux$33.
+    dead port 1/2 on $mux $procmux$31.
+    dead port 2/2 on $mux $procmux$31.
+Removed 26 multiplexer ports.
+<suppressed ~82 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \max_pool.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\max_pool'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_RMDFF pass (remove dff with constant values).
+Removing $procdff$3613 ($adff) from module max_pool.
+Removing $procdff$3614 ($adff) from module max_pool.
+Replaced 2 DFF cells.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \max_pool..
+Removed 1 unused cells and 428 unused wires.
+<suppressed ~2 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module max_pool.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \max_pool..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~82 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \max_pool.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\max_pool'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \max_pool..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module max_pool.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+checking module max_pool..
+found and reported 0 problems.
+
+6. Printing statistics.
+
+=== max_pool ===
+
+   Number of wires:                493
+   Number of wire bits:           3150
+   Number of public wires:          92
+   Number of public wire bits:     679
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                484
+     $add_5                          1
+     $add_7                          1
+     $adff_1                         1
+     $adff_5                         1
+     $adff_7                         1
+     $dff_8                         72
+     $eq_5                          17
+     $eq_7                          72
+     $gt_8                           3
+     $logic_and_1                    2
+     $logic_not_5                    1
+     $logic_not_7                    1
+     $lt_7                           1
+     $mux_1                          4
+     $mux_5                          4
+     $mux_7                          3
+     $mux_8                        291
+     $not_1                          1
+     $pmux_1                         1
+     $pmux_5                         1
+     $pmux_7                         1
+     $pmux_8                         4
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 16a6f061ce
+CPU: user 0.19s system 0.00s, MEM: 20.27 MB total, 14.54 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 16% 3x opt_expr (0 sec), 15% 2x opt_clean (0 sec), ...
