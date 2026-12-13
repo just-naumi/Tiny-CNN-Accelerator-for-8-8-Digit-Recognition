@@ -1,276 +1,284 @@
 
 `timescale 1ns/1ps
 
-// ============================================================
-// Module : max_pool
-// Stage  : 3.4.2
-//
-// Purpose:
-// 1. Receive 72 ReLU activation values.
-// 2. Store activations in an internal buffer.
-// 3. Perform 2x2 MaxPool with stride 2.
-// 4. Generate 18 INT8 output values.
-//
-// Input feature map  : 2 x 6 x 6
-// Output feature map : 2 x 3 x 3
-//
-// Input index:
-//   0 - 71
-//
-// Output index:
-//   0 - 17
-//
-// Output ordering:
-//   Channel-major (NCHW)
-//
-// FSM:
-//   COLLECT -> POOL -> COLLECT
-// ============================================================
-
 module max_pool (
-
-    // --------------------------------------------------------
-    // 1. CLOCK AND RESET
-    // --------------------------------------------------------
-
     input wire clk,
     input wire rst_n,
 
-    // --------------------------------------------------------
-    // 2. INPUT INTERFACE
-    // --------------------------------------------------------
-
     input wire in_valid,
     output wire in_ready,
-
     input wire signed [7:0] in_data,
     input wire [6:0] in_index,
 
-    // --------------------------------------------------------
-    // 3. OUTPUT INTERFACE
-    // --------------------------------------------------------
-
     output wire out_valid,
     input wire out_ready,
-
-    output reg signed [7:0] out_data,
+    output wire signed [7:0] out_data,
     output wire [4:0] out_index
-
 );
 
-    // --------------------------------------------------------
-    // 4. PARAMETERS
-    // --------------------------------------------------------
+localparam [0:0] STATE_COLLECT = 1'b0;
+localparam [0:0] STATE_POOL    = 1'b1;
 
-    localparam integer INPUT_SIZE  = 72;
-    localparam integer OUTPUT_SIZE = 18;
+reg state;
 
-    // --------------------------------------------------------
-    // 5. FSM STATE
-    // --------------------------------------------------------
+reg signed [7:0] activation_buffer [0:71];
 
-    localparam STATE_COLLECT = 1'b0;
-    localparam STATE_POOL    = 1'b1;
+reg [6:0] input_count;
+reg [4:0] output_count;
 
-    reg state;
+reg signed [7:0] value_0;
+reg signed [7:0] value_1;
+reg signed [7:0] value_2;
+reg signed [7:0] value_3;
+reg signed [7:0] maximum_value;
 
-    // --------------------------------------------------------
-    // 6. INTERNAL ACTIVATION BUFFER
-    //
-    // Stores:
-    // 2 channels x 6 rows x 6 columns = 72 values.
-    // --------------------------------------------------------
+assign in_ready  = (state == STATE_COLLECT);
+assign out_valid = (state == STATE_POOL);
+assign out_data  = maximum_value;
+assign out_index = output_count;
 
-    reg signed [7:0] activation_buffer [0:71];
 
-    // --------------------------------------------------------
-    // 7. COUNTERS
-    // --------------------------------------------------------
+// ============================================================
+// DIRECT BUFFER LOOKUP
+// Four pooling addresses are selected directly using
+// output_count. No variable base_index or address addition.
+// ============================================================
 
-    reg [6:0] input_count;
-    reg [4:0] output_count;
+always @(*) begin
 
-    // --------------------------------------------------------
-    // 8. INTERNAL MAXPOOL CALCULATION SIGNALS
-    // --------------------------------------------------------
+    value_0 = 8'sd0;
+    value_1 = 8'sd0;
+    value_2 = 8'sd0;
+    value_3 = 8'sd0;
 
-    integer channel;
-    integer pool_y;
-    integer pool_x;
-    integer base_index;
-    integer output_count_int;
+    case (output_count)
 
-    reg signed [7:0] value_0;
-    reg signed [7:0] value_1;
-    reg signed [7:0] value_2;
-    reg signed [7:0] value_3;
-    reg signed [7:0] maximum_value;
-
-    // --------------------------------------------------------
-    // 9. HANDSHAKE SIGNALS
-    // --------------------------------------------------------
-
-    assign in_ready  = (state == STATE_COLLECT);
-
-    assign out_valid = (state == STATE_POOL);
-
-    assign out_index = output_count;
-
-    // --------------------------------------------------------
-    // 10. MAXPOOL ADDRESS CALCULATION
-    //
-    // Output index:
-    //   0-8  : Channel 0
-    //   9-17 : Channel 1
-    //
-    // Each output selects a 2x2 region.
-    // --------------------------------------------------------
-
-    always @(*) begin
-
-        // Perluas output_count menjadi 32-bit sebelum kalkulasi.
-        output_count_int = {27'b0, output_count};
-
-        channel = output_count_int / 9;
-
-        pool_y = (output_count_int % 9) / 3;
-
-        pool_x = output_count_int % 3;
-
-        // Calculate the top-left input address.
-        base_index =
-            (channel * 36) +
-            (pool_y * 12) +
-            (pool_x * 2);
-
-        // Four input positions in the 2x2 window.
-        value_0 = activation_buffer[base_index];
-
-        value_1 = activation_buffer[base_index + 1];
-
-        value_2 = activation_buffer[base_index + 6];
-
-        value_3 = activation_buffer[base_index + 7];
-
-        maximum_value = value_0;
-
-        if ($signed(value_1) > $signed(maximum_value))
-            maximum_value = value_1;
-
-        if ($signed(value_2) > $signed(maximum_value))
-            maximum_value = value_2;
-
-        if ($signed(value_3) > $signed(maximum_value))
-            maximum_value = value_3;
-
-        out_data = maximum_value;
-
-    end
-
-    // --------------------------------------------------------
-    // 11. MAIN FSM
-    // --------------------------------------------------------
-
-    always @(posedge clk or negedge rst_n) begin
-
-        if (!rst_n) begin
-
-            state        <= STATE_COLLECT;
-
-            input_count  <= 7'd0;
-
-            output_count <= 5'd0;
-
+        5'd0: begin
+            value_0 = activation_buffer[0];
+            value_1 = activation_buffer[1];
+            value_2 = activation_buffer[6];
+            value_3 = activation_buffer[7];
         end
 
-        else begin
+        5'd1: begin
+            value_0 = activation_buffer[2];
+            value_1 = activation_buffer[3];
+            value_2 = activation_buffer[8];
+            value_3 = activation_buffer[9];
+        end
 
-            case (state)
+        5'd2: begin
+            value_0 = activation_buffer[4];
+            value_1 = activation_buffer[5];
+            value_2 = activation_buffer[10];
+            value_3 = activation_buffer[11];
+        end
 
-                // --------------------------------------------
-                // STATE 0: COLLECT
-                //
-                // Receive and store 72 activation values.
-                // --------------------------------------------
+        5'd3: begin
+            value_0 = activation_buffer[12];
+            value_1 = activation_buffer[13];
+            value_2 = activation_buffer[18];
+            value_3 = activation_buffer[19];
+        end
 
-                STATE_COLLECT: begin
+        5'd4: begin
+            value_0 = activation_buffer[14];
+            value_1 = activation_buffer[15];
+            value_2 = activation_buffer[20];
+            value_3 = activation_buffer[21];
+        end
 
-                    if (in_valid && in_ready) begin
+        5'd5: begin
+            value_0 = activation_buffer[16];
+            value_1 = activation_buffer[17];
+            value_2 = activation_buffer[22];
+            value_3 = activation_buffer[23];
+        end
 
-                        // Store activation at its input index.
-                        if (in_index < 7'd72) begin
+        5'd6: begin
+            value_0 = activation_buffer[24];
+            value_1 = activation_buffer[25];
+            value_2 = activation_buffer[30];
+            value_3 = activation_buffer[31];
+        end
 
-                            activation_buffer[in_index] <= in_data;
+        5'd7: begin
+            value_0 = activation_buffer[26];
+            value_1 = activation_buffer[27];
+            value_2 = activation_buffer[32];
+            value_3 = activation_buffer[33];
+        end
 
-                        end
+        5'd8: begin
+            value_0 = activation_buffer[28];
+            value_1 = activation_buffer[29];
+            value_2 = activation_buffer[34];
+            value_3 = activation_buffer[35];
+        end
 
-                        // Count accepted input transactions.
-                        input_count <= input_count + 1'b1;
+        5'd9: begin
+            value_0 = activation_buffer[36];
+            value_1 = activation_buffer[37];
+            value_2 = activation_buffer[42];
+            value_3 = activation_buffer[43];
+        end
 
-                        // After 72 inputs, begin pooling.
-                        if (input_count == 7'd71) begin
+        5'd10: begin
+            value_0 = activation_buffer[38];
+            value_1 = activation_buffer[39];
+            value_2 = activation_buffer[44];
+            value_3 = activation_buffer[45];
+        end
 
-                            state        <= STATE_POOL;
+        5'd11: begin
+            value_0 = activation_buffer[40];
+            value_1 = activation_buffer[41];
+            value_2 = activation_buffer[46];
+            value_3 = activation_buffer[47];
+        end
 
-                            output_count <= 5'd0;
+        5'd12: begin
+            value_0 = activation_buffer[48];
+            value_1 = activation_buffer[49];
+            value_2 = activation_buffer[54];
+            value_3 = activation_buffer[55];
+        end
 
-                        end
+        5'd13: begin
+            value_0 = activation_buffer[50];
+            value_1 = activation_buffer[51];
+            value_2 = activation_buffer[56];
+            value_3 = activation_buffer[57];
+        end
+
+        5'd14: begin
+            value_0 = activation_buffer[52];
+            value_1 = activation_buffer[53];
+            value_2 = activation_buffer[58];
+            value_3 = activation_buffer[59];
+        end
+
+        5'd15: begin
+            value_0 = activation_buffer[60];
+            value_1 = activation_buffer[61];
+            value_2 = activation_buffer[66];
+            value_3 = activation_buffer[67];
+        end
+
+        5'd16: begin
+            value_0 = activation_buffer[62];
+            value_1 = activation_buffer[63];
+            value_2 = activation_buffer[68];
+            value_3 = activation_buffer[69];
+        end
+
+        5'd17: begin
+            value_0 = activation_buffer[64];
+            value_1 = activation_buffer[65];
+            value_2 = activation_buffer[70];
+            value_3 = activation_buffer[71];
+        end
+
+        default: begin
+            value_0 = 8'sd0;
+            value_1 = 8'sd0;
+            value_2 = 8'sd0;
+            value_3 = 8'sd0;
+        end
+
+    endcase
+
+end
+
+
+// ============================================================
+// SIGNED 2x2 MAXIMUM
+// ============================================================
+
+always @(*) begin
+
+    maximum_value = value_0;
+
+    if (value_1 > maximum_value)
+        maximum_value = value_1;
+
+    if (value_2 > maximum_value)
+        maximum_value = value_2;
+
+    if (value_3 > maximum_value)
+        maximum_value = value_3;
+
+end
+
+
+// ============================================================
+// SEQUENTIAL CONTROL
+// ============================================================
+
+always @(posedge clk or negedge rst_n) begin
+
+    if (!rst_n) begin
+
+        state        <= STATE_COLLECT;
+        input_count  <= 7'd0;
+        output_count <= 5'd0;
+
+    end else begin
+
+        case (state)
+
+            STATE_COLLECT: begin
+
+                if (in_valid && in_ready) begin
+
+                    if (in_index < 7'd72)
+                        activation_buffer[in_index] <= in_data;
+
+                    input_count <= input_count + 7'd1;
+
+                    if (input_count == 7'd71) begin
+                        output_count <= 5'd0;
+                        state        <= STATE_POOL;
+                    end
+
+                end
+
+            end
+
+
+            STATE_POOL: begin
+
+                if (out_valid && out_ready) begin
+
+                    if (output_count == 5'd17) begin
+
+                        state        <= STATE_COLLECT;
+                        input_count  <= 7'd0;
+                        output_count <= 5'd0;
+
+                    end else begin
+
+                        output_count <= output_count + 5'd1;
 
                     end
 
                 end
 
-                // --------------------------------------------
-                // STATE 1: POOL
-                //
-                // Produce 18 pooled values.
-                // Hold output while out_ready is LOW.
-                // --------------------------------------------
+            end
 
-                STATE_POOL: begin
 
-                    if (out_valid && out_ready) begin
+            default: begin
 
-                        // Check whether all outputs are sent.
-                        if (output_count == 5'd17) begin
+                state        <= STATE_COLLECT;
+                input_count  <= 7'd0;
+                output_count <= 5'd0;
 
-                            // Return to input collection.
-                            state        <= STATE_COLLECT;
+            end
 
-                            input_count  <= 7'd0;
-
-                            output_count <= 5'd0;
-
-                        end
-
-                        else begin
-
-                            output_count <= output_count + 1'b1;
-
-                        end
-
-                    end
-
-                end
-
-                // --------------------------------------------
-                // DEFAULT STATE RECOVERY
-                // --------------------------------------------
-
-                default: begin
-
-                    state        <= STATE_COLLECT;
-
-                    input_count  <= 7'd0;
-
-                    output_count <= 5'd0;
-
-                end
-
-            endcase
-
-        end
+        endcase
 
     end
+
+end
 
 endmodule
