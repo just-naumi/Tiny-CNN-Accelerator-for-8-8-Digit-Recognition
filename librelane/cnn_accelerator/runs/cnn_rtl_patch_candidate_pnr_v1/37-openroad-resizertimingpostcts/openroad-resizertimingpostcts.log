@@ -1,0 +1,231 @@
+Reading timing models for corner max_tt_025C_1v80…
+Reading timing library for the 'max_tt_025C_1v80' corner at '/home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading timing models for corner min_ss_100C_1v60…
+Reading timing library for the 'min_ss_100C_1v60' corner at '/home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner max_ff_n40C_1v95…
+Reading timing library for the 'max_ff_n40C_1v95' corner at '/home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+Reading timing models for corner nom_ff_n40C_1v95…
+Reading timing library for the 'nom_ff_n40C_1v95' corner at '/home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading timing models for corner max_ss_100C_1v60…
+Reading timing library for the 'max_ss_100C_1v60' corner at '/home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_tt_025C_1v80…
+Reading timing library for the 'min_tt_025C_1v80' corner at '/home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner nom_ss_100C_1v60…
+Reading timing library for the 'nom_ss_100C_1v60' corner at '/home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_ff_n40C_1v95…
+Reading timing library for the 'min_ff_n40C_1v95' corner at '/home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /home/naumi/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading OpenROAD database at '/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_rtl_patch_candidate_pnr_v1/35-openroad-cts/cnn_top.odb'…
+Reading design constraints file at '/mnt/d/CNNChipDesign/librelane/cnn_accelerator/sdc/cnn_impl.sdc'…
+[INFO] Using clock clk…
+[INFO] Setting output delay to: 20.0
+[INFO] Setting input delay to: 20.0
+[INFO] Setting load to: 0.033442
+[INFO] Setting clock uncertainty to: 0.25
+[INFO] Setting clock transition to: 0.1499999999999999944488848768742172978818416595458984375
+[INFO] Setting timing derate to: 5.0%
+[INFO] No information on clock propagation in input SDC file-- propagating all clocks.
++ repair_timing -verbose -setup -setup_margin 0.05000000000000000277555756156289135105907917022705078125 -max_buffer_percent 50.0
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
++ repair_timing -verbose -hold -setup_margin 0.05000000000000000277555756156289135105907917022705078125 -hold_margin 0.1000000000000000055511151231257827021181583404541015625 -max_buffer_percent 50.0
+[INFO RSZ-0046] Found 1536 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.016 |  -0.016 | _12597_/D
+       10 |       0 |       9 |            0 |    +0.1% |   0.014 |   0.000 | _12331_/D
+       20 |       0 |      19 |            0 |    +0.2% |   0.014 |   0.000 | _12548_/D
+       30 |       0 |      29 |            0 |    +0.3% |   0.014 |   0.000 | _12511_/D
+       40 |       0 |      39 |            0 |    +0.4% |   0.014 |   0.000 | _12567_/D
+       50 |       0 |      49 |            0 |    +0.5% |   0.015 |   0.000 | _12577_/D
+       60 |       0 |      59 |            0 |    +0.6% |   0.015 |   0.000 | _12210_/D
+       70 |       0 |      69 |            0 |    +0.7% |   0.015 |   0.000 | _12588_/D
+       80 |       0 |      79 |            0 |    +0.8% |   0.016 |   0.000 | _12533_/D
+       90 |       0 |      89 |            0 |    +0.9% |   0.016 |   0.000 | _12256_/D
+      100 |       0 |      99 |            0 |    +1.0% |   0.016 |   0.000 | _12445_/D
+      110 |       0 |     109 |            0 |    +1.1% |   0.016 |   0.000 | _11258_/D
+      120 |       0 |     120 |            0 |    +1.2% |   0.017 |   0.000 | _12179_/D
+      130 |       0 |     130 |            0 |    +1.3% |   0.017 |   0.000 | _12108_/D
+      140 |       0 |     140 |            0 |    +1.4% |   0.017 |   0.000 | _11350_/D
+      150 |       0 |     150 |            0 |    +1.5% |   0.017 |   0.000 | _11357_/D
+      160 |       0 |     160 |            0 |    +1.6% |   0.017 |   0.000 | _12238_/D
+      170 |       0 |     170 |            0 |    +1.7% |   0.017 |   0.000 | _11476_/D
+      180 |       0 |     180 |            0 |    +1.8% |   0.017 |   0.000 | _12375_/D
+      190 |       0 |     190 |            0 |    +1.9% |   0.017 |   0.000 | _12092_/D
+      200 |       0 |     200 |            0 |    +2.0% |   0.017 |   0.000 | _12180_/D
+      210 |       0 |     210 |            0 |    +2.1% |   0.017 |   0.000 | _11438_/D
+      220 |       0 |     220 |            0 |    +2.2% |   0.017 |   0.000 | _12182_/D
+      230 |       0 |     230 |            0 |    +2.3% |   0.017 |   0.000 | _11279_/D
+      240 |       0 |     240 |            0 |    +2.4% |   0.017 |   0.000 | _11425_/D
+      250 |       0 |     251 |            0 |    +2.5% |   0.017 |   0.000 | _11130_/D
+      260 |       0 |     261 |            0 |    +2.6% |   0.017 |   0.000 | _12380_/D
+      270 |       0 |     271 |            0 |    +2.7% |   0.017 |   0.000 | _11322_/D
+      280 |       0 |     281 |            0 |    +2.8% |   0.017 |   0.000 | _11230_/D
+      290 |       0 |     291 |            0 |    +2.9% |   0.018 |   0.000 | _11335_/D
+      300 |       0 |     301 |            0 |    +3.0% |   0.018 |   0.000 | _11157_/D
+      310 |       0 |     311 |            0 |    +3.1% |   0.018 |   0.000 | _12297_/D
+      320 |       0 |     321 |            0 |    +3.2% |   0.018 |   0.000 | _11149_/D
+      330 |       0 |     331 |            0 |    +3.3% |   0.018 |   0.000 | _11306_/D
+      340 |       0 |     341 |            0 |    +3.4% |   0.018 |   0.000 | _11362_/D
+      350 |       0 |     352 |            0 |    +3.5% |   0.018 |   0.000 | _11610_/D
+      360 |       0 |     362 |            0 |    +3.6% |   0.018 |   0.000 | _11169_/D
+      370 |       0 |     372 |            0 |    +3.7% |   0.018 |   0.000 | _11244_/D
+      380 |       0 |     382 |            0 |    +3.8% |   0.018 |   0.000 | _12209_/D
+      390 |       0 |     392 |            0 |    +3.9% |   0.018 |   0.000 | _11507_/D
+      400 |       0 |     402 |            0 |    +4.0% |   0.018 |   0.000 | _11520_/D
+      410 |       0 |     412 |            0 |    +4.1% |   0.018 |   0.000 | _11906_/D
+      420 |       0 |     423 |            0 |    +4.2% |   0.018 |   0.000 | _11519_/D
+      430 |       0 |     433 |            0 |    +4.3% |   0.018 |   0.000 | _11760_/D
+      440 |       0 |     443 |            0 |    +4.4% |   0.018 |   0.000 | _12574_/D
+      450 |       0 |     453 |            0 |    +4.5% |   0.018 |   0.000 | _11212_/D
+      460 |       0 |     463 |            0 |    +4.6% |   0.018 |   0.000 | _11135_/D
+      470 |       0 |     473 |            0 |    +4.7% |   0.018 |   0.000 | _11411_/D
+      480 |       0 |     483 |            0 |    +4.8% |   0.018 |   0.000 | _12284_/D
+      490 |       0 |     495 |            0 |    +4.9% |   0.018 |   0.000 | _12499_/D
+      500 |       0 |     505 |            0 |    +5.0% |   0.018 |   0.000 | _11471_/D
+      510 |       0 |     516 |            0 |    +5.1% |   0.018 |   0.000 | _11771_/D
+      520 |       0 |     526 |            0 |    +5.2% |   0.018 |   0.000 | _11552_/D
+      530 |       0 |     538 |            0 |    +5.3% |   0.018 |   0.000 | _11337_/D
+      540 |       0 |     549 |            0 |    +5.4% |   0.018 |   0.000 | _11188_/D
+      550 |       0 |     560 |            0 |    +5.5% |   0.018 |   0.000 | _11292_/D
+      560 |       0 |     570 |            0 |    +5.6% |   0.018 |   0.000 | _11210_/D
+      570 |       0 |     580 |            0 |    +5.7% |   0.018 |   0.000 | _11443_/D
+      580 |       0 |     590 |            0 |    +5.8% |   0.018 |   0.000 | _11175_/D
+      590 |       0 |     600 |            0 |    +5.9% |   0.019 |   0.000 | _11117_/D
+      600 |       0 |     610 |            0 |    +6.0% |   0.019 |   0.000 | _12249_/D
+      610 |       0 |     620 |            0 |    +6.1% |   0.019 |   0.000 | _12557_/D
+      620 |       0 |     630 |            0 |    +6.2% |   0.019 |   0.000 | _11184_/D
+      630 |       0 |     640 |            0 |    +6.3% |   0.019 |   0.000 | _12386_/D
+      640 |       0 |     651 |            0 |    +6.4% |   0.019 |   0.000 | _11090_/D
+      650 |       0 |     661 |            0 |    +6.5% |   0.019 |   0.000 | _11913_/D
+      660 |       0 |     672 |            0 |    +6.6% |   0.019 |   0.000 | _12497_/D
+      670 |       0 |     682 |            0 |    +6.7% |   0.019 |   0.000 | _12304_/D
+      680 |       0 |     692 |            0 |    +6.8% |   0.019 |   0.000 | _11204_/D
+      690 |       0 |     702 |            0 |    +6.9% |   0.019 |   0.000 | _12590_/D
+      700 |       0 |     712 |            0 |    +7.0% |   0.019 |   0.000 | _11806_/D
+      710 |       0 |     722 |            0 |    +7.1% |   0.019 |   0.000 | _12295_/D
+      720 |       0 |     732 |            0 |    +7.2% |   0.019 |   0.000 | _11996_/D
+      730 |       0 |     744 |            0 |    +7.3% |   0.019 |   0.000 | _11373_/D
+      740 |       0 |     755 |            0 |    +7.4% |   0.019 |   0.000 | _11558_/D
+      750 |       0 |     765 |            0 |    +7.5% |   0.019 |   0.000 | _11762_/D
+      760 |       0 |     776 |            0 |    +7.6% |   0.019 |   0.000 | _12186_/D
+      770 |       0 |     786 |            0 |    +7.7% |   0.019 |   0.000 | _11460_/D
+      780 |       0 |     796 |            0 |    +7.8% |   0.019 |   0.000 | _11402_/D
+      790 |       0 |     806 |            0 |    +7.9% |   0.019 |   0.000 | _11324_/D
+      800 |       0 |     817 |            0 |    +8.0% |   0.019 |   0.000 | _11995_/D
+      810 |       0 |     827 |            0 |    +8.1% |   0.019 |   0.000 | _11376_/D
+      820 |       0 |     837 |            0 |    +8.2% |   0.019 |   0.000 | _11904_/D
+      830 |       0 |     847 |            0 |    +8.3% |   0.019 |   0.000 | _11740_/D
+      840 |       0 |     858 |            0 |    +8.4% |   0.020 |   0.000 | _11831_/D
+      850 |       0 |     868 |            0 |    +8.5% |   0.020 |   0.000 | _11504_/D
+      860 |       0 |     878 |            0 |    +8.6% |   0.020 |   0.000 | _11124_/D
+      870 |       0 |     888 |            0 |    +8.7% |   0.020 |   0.000 | _11827_/D
+      880 |       0 |     899 |            0 |    +8.8% |   0.020 |   0.000 | _12544_/D
+      890 |       0 |     910 |            0 |    +9.0% |   0.020 |   0.000 | _11881_/D
+      900 |       0 |     920 |            0 |    +9.1% |   0.020 |   0.000 | _12569_/D
+      910 |       0 |     930 |            0 |    +9.1% |   0.020 |   0.000 | _12493_/D
+      920 |       0 |     940 |            0 |    +9.2% |   0.020 |   0.000 | _11196_/D
+      930 |       0 |     951 |            0 |    +9.4% |   0.020 |   0.000 | _11764_/D
+      940 |       0 |     961 |            0 |    +9.5% |   0.020 |   0.000 | _12088_/D
+      950 |       0 |     971 |            0 |    +9.6% |   0.020 |   0.000 | _11502_/D
+      960 |       0 |     982 |            0 |    +9.7% |   0.020 |   0.000 | _11988_/D
+      970 |       0 |     993 |            0 |    +9.8% |   0.020 |   0.000 | _12305_/D
+      980 |       0 |    1003 |            0 |    +9.9% |   0.020 |   0.000 | _12389_/D
+      990 |       0 |    1013 |            0 |   +10.0% |   0.020 |   0.000 | _11101_/D
+     1000 |       0 |    1023 |            0 |   +10.1% |   0.020 |   0.000 | _11983_/D
+     1010 |       0 |    1035 |            0 |   +10.2% |   0.020 |   0.000 | _12413_/D
+     1020 |       0 |    1046 |            0 |   +10.3% |   0.020 |   0.000 | _11903_/D
+     1030 |       0 |    1057 |            0 |   +10.4% |   0.021 |   0.000 | _12340_/D
+     1040 |       0 |    1068 |            0 |   +10.5% |   0.021 |   0.000 | _11069_/D
+     1050 |       0 |    1078 |            0 |   +10.6% |   0.021 |   0.000 | _11229_/D
+     1060 |       0 |    1088 |            0 |   +10.7% |   0.021 |   0.000 | _11940_/D
+     1070 |       0 |    1098 |            0 |   +10.8% |   0.021 |   0.000 | _11066_/D
+     1080 |       0 |    1108 |            0 |   +10.9% |   0.021 |   0.000 | _12527_/D
+     1090 |       0 |    1118 |            0 |   +11.0% |   0.021 |   0.000 | _11972_/D
+     1100 |       0 |    1128 |            0 |   +11.1% |   0.021 |   0.000 | _11294_/D
+     1110 |       0 |    1138 |            0 |   +11.2% |   0.021 |   0.000 | _11985_/D
+     1120 |       0 |    1149 |            0 |   +11.3% |   0.021 |   0.000 | _11974_/D
+     1130 |       0 |    1160 |            0 |   +11.4% |   0.021 |   0.000 | _12102_/D
+     1140 |       0 |    1170 |            0 |   +11.5% |   0.021 |   0.000 | _12200_/D
+     1150 |       0 |    1180 |            0 |   +11.6% |   0.021 |   0.000 | _11980_/D
+     1160 |       0 |    1192 |            0 |   +11.7% |   0.021 |   0.000 | _12384_/D
+     1170 |       0 |    1203 |            0 |   +11.8% |   0.021 |   0.000 | _12194_/D
+     1180 |       0 |    1213 |            0 |   +11.9% |   0.021 |   0.000 | _11836_/D
+     1190 |       0 |    1223 |            0 |   +12.0% |   0.021 |   0.000 | _12473_/D
+     1200 |       0 |    1233 |            0 |   +12.1% |   0.022 |   0.000 | _11860_/D
+     1210 |       0 |    1243 |            0 |   +12.2% |   0.022 |   0.000 | _11588_/D
+     1220 |       0 |    1254 |            0 |   +12.3% |   0.022 |   0.000 | _11013_/D
+     1230 |       0 |    1264 |            0 |   +12.4% |   0.022 |   0.000 | _11525_/D
+     1240 |       0 |    1274 |            0 |   +12.5% |   0.022 |   0.000 | _11513_/D
+     1250 |       0 |    1284 |            0 |   +12.6% |   0.022 |   0.000 | _11955_/D
+     1260 |       0 |    1294 |            0 |   +12.7% |   0.022 |   0.000 | _12080_/D
+     1270 |       0 |    1306 |            0 |   +12.8% |   0.022 |   0.000 | _11968_/D
+     1280 |       0 |    1316 |            0 |   +12.9% |   0.022 |   0.000 | _11045_/D
+     1290 |       0 |    1326 |            0 |   +13.0% |   0.022 |   0.000 | _12122_/D
+     1300 |       0 |    1336 |            0 |   +13.1% |   0.022 |   0.000 | _12339_/D
+     1310 |       0 |    1347 |            0 |   +13.3% |   0.022 |   0.000 | _11082_/D
+     1320 |       0 |    1357 |            0 |   +13.3% |   0.022 |   0.000 | _10983_/D
+     1330 |       0 |    1367 |            0 |   +13.4% |   0.022 |   0.000 | _11952_/D
+     1340 |       0 |    1378 |            0 |   +13.6% |   0.023 |   0.000 | _11304_/D
+     1350 |       0 |    1388 |            0 |   +13.7% |   0.023 |   0.000 | _11000_/D
+     1360 |       0 |    1398 |            0 |   +13.8% |   0.023 |   0.000 | _11987_/D
+     1370 |       0 |    1408 |            0 |   +13.9% |   0.023 |   0.000 | _11857_/D
+     1380 |       0 |    1418 |            0 |   +13.9% |   0.023 |   0.000 | _10999_/D
+     1390 |       0 |    1428 |            0 |   +14.0% |   0.023 |   0.000 | _12427_/D
+     1400 |       0 |    1438 |            0 |   +14.1% |   0.024 |   0.000 | _12163_/D
+     1410 |       0 |    1449 |            0 |   +14.3% |   0.024 |   0.000 | _11086_/D
+     1420 |       0 |    1459 |            0 |   +14.4% |   0.025 |   0.000 | _11845_/D
+     1430 |       0 |    1469 |            0 |   +14.5% |   0.026 |   0.000 | _11703_/D
+     1440 |       0 |    1479 |            0 |   +14.5% |   0.026 |   0.000 | _11718_/D
+     1450 |       0 |    1489 |            0 |   +14.6% |   0.027 |   0.000 | _11726_/D
+     1460 |       0 |    1499 |            0 |   +14.7% |   0.030 |   0.000 | _12399_/D
+     1470 |       0 |    1510 |            0 |   +14.9% |   0.045 |   0.000 | _11627_/D
+     1480 |       0 |    1520 |            0 |   +15.0% |   0.054 |   0.000 | _11636_/D
+     1490 |       0 |    1531 |            0 |   +15.1% |   0.061 |   0.000 | _11666_/D
+     1500 |       0 |    1541 |            0 |   +15.2% |   0.064 |   0.000 | _11647_/D
+     1510 |       0 |    1550 |            0 |   +15.2% |   0.071 |   0.000 | _11649_/D
+     1520 |       0 |    1560 |            0 |   +15.3% |   0.077 |   0.000 | _12035_/D
+     1530 |       0 |    1571 |            0 |   +15.5% |   0.086 |   0.000 | _11622_/D
+    final |       0 |    1578 |            0 |   +15.5% |   0.100 |   0.000 | _12592_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 1578 hold buffers.
++ detailed_placement -max_displacement  500 100 
+Placement Analysis
+---------------------------------
+total displacement      11547.5 u
+average displacement        0.9 u
+max displacement           16.0 u
+original HPWL          262687.5 u
+legalized HPWL         278523.4 u
+delta HPWL                    6 %
+
+[INFO DPL-0020] Mirrored 3852 instances
+[INFO DPL-0021] HPWL before          278523.4 u
+[INFO DPL-0022] HPWL after           270904.5 u
+[INFO DPL-0023] HPWL delta               -2.7 %
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 6312 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               310    1163.62
+  Tap cell                               2512    3143.01
+  Clock buffer                            249    3673.52
+  Timing Repair Buffer                   2466   23746.52
+  Inverter                                109     409.14
+  Clock inverter                           12     140.13
+  Sequential cell                        1632   35564.11
+  Multi-Input combinational cell         5383   54010.55
+  Total                                 12673  121850.61
+Writing OpenROAD database to '/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_rtl_patch_candidate_pnr_v1/37-openroad-resizertimingpostcts/cnn_top.odb'…
+Writing netlist to '/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_rtl_patch_candidate_pnr_v1/37-openroad-resizertimingpostcts/cnn_top.nl.v'…
+Writing powered netlist to '/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_rtl_patch_candidate_pnr_v1/37-openroad-resizertimingpostcts/cnn_top.pnl.v'…
+Writing layout to '/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_rtl_patch_candidate_pnr_v1/37-openroad-resizertimingpostcts/cnn_top.def'…
+Writing timing constraints to '/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_rtl_patch_candidate_pnr_v1/37-openroad-resizertimingpostcts/cnn_top.sdc'…

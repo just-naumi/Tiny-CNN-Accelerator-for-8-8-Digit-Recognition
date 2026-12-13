@@ -1,0 +1,5 @@
+`verilator_config
+lint_off -rule DECLFILENAME
+lint_off -rule EOFNEWLINE
+lint_off -rule UNDRIVEN -file "/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_rtl_patch_candidate_pnr_v1/tmp/423ec0fb34934040b4ef231339cc3a75.bb.v"
+lint_off -rule UNUSEDSIGNAL -file "/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_rtl_patch_candidate_pnr_v1/tmp/423ec0fb34934040b4ef231339cc3a75.bb.v"

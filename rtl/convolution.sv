@@ -69,13 +69,21 @@ module convolution (
     logic [1:0] ky;           // Baris kernel 3x3: 0..2
     logic [1:0] kx;           // Kolom kernel 3x3: 0..2
 
+    // Explicit 3-bit row/column sums. Reachable coordinates satisfy:
+    // out_x/out_y = 0..5 and kx/ky = 0..2, so each sum is 0..7.
+    logic [2:0] pixel_row_sum;
+    logic [2:0] pixel_col_sum;
+
     // ========================================================
     // 3. PERHITUNGAN ALAMAT & SINYAL KONTROL KOMBINASIONAL
     // ========================================================
     always_comb begin
-        // Alamat piksel: (out_y + ky) * 8 + (out_x + kx)
-        // Contoh: out_y=1, ky=2 -> baris 3; out_x=2, kx=1 -> kolom 3 -> addr = 3*8 + 3 = 27
-        pixel_addr  = (({3'd0, out_y} + {4'd0, ky}) << 3) + ({3'd0, out_x} + {4'd0, kx});
+        // Alamat piksel = {row, column}. Each sum is deliberately
+        // constrained to 3 bits because the FSM only visits 0..7.
+        // This avoids a wider add between the shifted row and column sums.
+        pixel_row_sum = out_y + {1'b0, ky};
+        pixel_col_sum = out_x + {1'b0, kx};
+        pixel_addr    = {pixel_row_sum, pixel_col_sum};
 
         // Alamat bobot: out_channel * 9 + ky * 3 + kx
         conv_w_addr = (out_channel ? 5'd9 : 5'd0) + ({3'd0, ky} * 5'd3) + {3'd0, kx};

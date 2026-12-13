@@ -73,6 +73,14 @@ module tb_cnn_top;
 
     integer errors;
 
+    integer conv_mac_ops;
+    integer fc_mac_ops;
+    integer mac_overlap_errors;
+    integer mac_owner_errors;
+    integer mac_to_fc_switches;
+
+    reg previous_fc_mac_select;
+
     integer i;
 
     // ========================================================
@@ -160,6 +168,99 @@ module tb_cnn_top;
     // handshake occurs.
     // ========================================================
 
+    // ========================================================
+    // MAC RESOURCE OWNERSHIP MONITOR
+    // ========================================================
+
+    always @(posedge clk) begin
+
+        if (!rst_n) begin
+
+            conv_mac_ops <= 0;
+            fc_mac_ops <= 0;
+
+            mac_overlap_errors <= 0;
+            mac_owner_errors <= 0;
+            mac_to_fc_switches <= 0;
+
+            previous_fc_mac_select <= 1'b0;
+
+        end
+
+        else begin
+
+            // Count actual MAC operations.
+            if (dut.conv_mac_en === 1'b1)
+                conv_mac_ops <= conv_mac_ops + 1;
+
+            if (dut.fc_mac_en === 1'b1)
+                fc_mac_ops <= fc_mac_ops + 1;
+
+            // Both clients must never request the shared MAC
+            // during the same clock cycle.
+            if (
+                (
+                    (dut.conv_mac_en === 1'b1) ||
+                    (dut.conv_mac_acc_load === 1'b1)
+                ) &&
+                (
+                    (dut.fc_mac_en === 1'b1) ||
+                    (dut.fc_mac_acc_load === 1'b1)
+                )
+            ) begin
+
+                mac_overlap_errors <= mac_overlap_errors + 1;
+
+                $display(
+                    "MAC OVERLAP ERROR at time %0t",
+                    $time
+                );
+
+            end
+
+            // Verify selected MAC owner.
+            if (
+                (
+                    (
+                        (dut.conv_mac_en === 1'b1) ||
+                        (dut.conv_mac_acc_load === 1'b1)
+                    ) &&
+                    (dut.fc_mac_select !== 1'b0)
+                ) ||
+                (
+                    (
+                        (dut.fc_mac_en === 1'b1) ||
+                        (dut.fc_mac_acc_load === 1'b1)
+                    ) &&
+                    (dut.fc_mac_select !== 1'b1)
+                )
+            ) begin
+
+                mac_owner_errors <= mac_owner_errors + 1;
+
+                $display(
+                    "MAC OWNER ERROR at time %0t | select=%b",
+                    $time,
+                    dut.fc_mac_select
+                );
+
+            end
+
+            // Count Conv -> FC ownership transitions.
+            if (
+                previous_fc_mac_select == 1'b0 &&
+                dut.fc_mac_select == 1'b1
+            ) begin
+
+                mac_to_fc_switches <= mac_to_fc_switches + 1;
+
+            end
+
+            previous_fc_mac_select <= dut.fc_mac_select;
+
+        end
+
+    end
     task send_pixel;
 
         input integer img;
@@ -548,8 +649,58 @@ module tb_cnn_top;
         );
 
         // ----------------------------------------------------
+        report_fsm_coverage();
+
+        // MAC RESOURCE OWNERSHIP SUMMARY
+
+        $display("");
+        $display("MAC RESOURCE OWNERSHIP");
+
+        $display(
+            "Conv MAC operations       : %0d / %0d",
+            conv_mac_ops,
+            IMAGE_COUNT * 648
+        );
+
+        $display(
+            "FC MAC operations         : %0d / %0d",
+            fc_mac_ops,
+            IMAGE_COUNT * 180
+        );
+
+        $display(
+            "MAC overlap errors        : %0d",
+            mac_overlap_errors
+        );
+
+        $display(
+            "MAC ownership errors      : %0d",
+            mac_owner_errors
+        );
+
+        $display(
+            "Conv-to-FC handoffs        : %0d / %0d",
+            mac_to_fc_switches,
+            IMAGE_COUNT
+        );
+
         // FINAL ASSERTIONS
         // ----------------------------------------------------
+
+        if (conv_mac_ops != IMAGE_COUNT * 648)
+            errors = errors + 1;
+
+        if (fc_mac_ops != IMAGE_COUNT * 180)
+            errors = errors + 1;
+
+        if (mac_overlap_errors != 0)
+            errors = errors + 1;
+
+        if (mac_owner_errors != 0)
+            errors = errors + 1;
+
+        if (mac_to_fc_switches != IMAGE_COUNT)
+            errors = errors + 1;
 
         if (accepted_pixels != TOTAL_PIXELS)
             errors = errors + 1;
@@ -617,4 +768,8 @@ module tb_cnn_top;
 
     end
 
+`include "testbench/fsm_coverage_monitor.svh"
+
 endmodule
+
+

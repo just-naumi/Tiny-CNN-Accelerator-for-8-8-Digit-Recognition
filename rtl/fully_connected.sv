@@ -169,14 +169,16 @@ module fully_connected (
     // Current score being sent to the output.
     reg [3:0] score_count;
 
+    // Experimental registered FC weight base address.
+    reg [7:0] fc_base_addr;
+
 
     // --------------------------------------------------------
     // 12. INTERNAL CONTROL REGISTERS
     // --------------------------------------------------------
 
     assign fc_w_addr =
-        ({4'b0000, class_index} * 8'd18) +
-        {3'b000, feature_index};
+        fc_base_addr + {3'b000, feature_index};
 
     // Alamat bias sama dengan indeks kelas.
     assign fc_b_addr = class_index;
@@ -243,6 +245,7 @@ module fully_connected (
             class_index   <= 4'd0;
             feature_index <= 5'd0;
             score_count   <= 4'd0;
+            fc_base_addr  <= 8'd0;
 
         end else begin
 
@@ -264,6 +267,7 @@ module fully_connected (
                         class_index   <= 4'd0;
                         feature_index <= 5'd0;
                         score_count   <= 4'd0;
+                        fc_base_addr  <= 8'd0;
 
                         state <= STATE_LOAD_FEATURES;
 
@@ -389,6 +393,7 @@ module fully_connected (
                         class_index <= class_index + 1'b1;
 
                         feature_index <= 5'd0;
+                        fc_base_addr  <= fc_base_addr + 8'd18;
 
                         state <= STATE_BIAS_LOAD;
 

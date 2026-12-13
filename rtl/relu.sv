@@ -73,13 +73,17 @@ module relu (
 
     // Fixed-point multiplier from quantization_params.json.
 
-    localparam signed [63:0] REQUANT_MULTIPLIER =
-        64'sd4553684;
+    localparam [22:0] REQUANT_MULTIPLIER =
+        23'd4553684;
 
     localparam integer RIGHT_SHIFT = 31;
 
     localparam [30:0] ROUND_HALF =
         31'd1073741824;
+
+    // Exact first accumulator value whose rounded requantized result
+    // reaches 128 and therefore saturates to the output maximum 127.
+    localparam signed [31:0] SATURATION_THRESHOLD = 32'sd60129;
 
 
     // ========================================================
@@ -90,118 +94,31 @@ module relu (
 
         input signed [31:0] accumulator;
 
-        reg signed [63:0] positive_accumulator;
-        reg signed [63:0] product;
-        reg [63:0] quotient;
+        reg [15:0] positive_accumulator;
+        reg [38:0] product;
+        reg [7:0] quotient;
         reg [30:0] remainder;
-        reg [63:0] rounded_value;
+        reg [7:0] rounded_value;
 
         begin
 
-            // ------------------------------------------------
-            // STEP 1: RELU
-            // ------------------------------------------------
+            positive_accumulator = 16'd0;
+            product = 39'd0;
+            quotient = 8'd0;
+            remainder = 31'd0;
+            rounded_value = 8'd0;
 
-            // Negative values become zero.
-            if (accumulator < 0) begin
+            // ReLU: zero and negative accumulators map directly to zero.
+            if (accumulator <= 32'sd0) begin
 
-                positive_accumulator = 64'sd0;
-
-            end
-
-            else begin
-
-                // The input is already nonnegative.
-                // Extend it to signed INT64 without changing value.
-                positive_accumulator =
-                    $signed({32'd0, accumulator});
+                relu_requantize = 8'sd0;
 
             end
 
-
-            // ------------------------------------------------
-            // STEP 2: FIXED-POINT MULTIPLICATION
-            // ------------------------------------------------
-
-            // Use signed INT64 to prevent intermediate overflow.
-            //
-            // Maximum positive INT32 multiplied by 4553684
-            // fits safely in signed INT64.
-
-            product =
-                positive_accumulator * REQUANT_MULTIPLIER;
-
-
-            // ------------------------------------------------
-            // STEP 3: INTEGER QUOTIENT
-            // ------------------------------------------------
-
-            // Divide by 2^31 using a logical right shift.
-            // Product is nonnegative after ReLU.
-
-            quotient =
-                $unsigned(product) >> RIGHT_SHIFT;
-
-
-            // ------------------------------------------------
-            // STEP 4: EXTRACT REMAINDER
-            // ------------------------------------------------
-
-            // The lower 31 bits represent the remainder
-            // after division by 2^31.
-
-            remainder = product[30:0];
-
-
-            // ------------------------------------------------
-            // STEP 5: ROUND-TO-NEAREST, TIES-TO-EVEN
-            // ------------------------------------------------
-
-            // Start with the truncated integer quotient.
-
-            rounded_value = quotient;
-
-
-            // Case 1:
-            // Remainder is greater than one half.
-            // Round upward.
-
-            if (remainder > ROUND_HALF) begin
-
-                rounded_value = quotient + 64'd1;
-
-            end
-
-
-            // Case 2:
-            // Remainder is exactly one half.
-            //
-            // Round upward only if quotient is odd.
-            // This makes the final result an even number.
-
-            else if (
-                (remainder == ROUND_HALF) &&
-                quotient[0]
-            ) begin
-
-                rounded_value = quotient + 64'd1;
-
-            end
-
-
-            // Case 3:
-            // Remainder is below one half.
-            // Keep the truncated quotient.
-
-
-            // ------------------------------------------------
-            // STEP 6: SATURATION
-            // ------------------------------------------------
-
-            // Output maximum is 127.
-            // Values above 127 are clipped.
-
-            if (rounded_value > 64'd127) begin
+            // Early saturation: for this exact multiplier and shift,
+            // every accumulator >= 60129 rounds to at least 128.
+            // The final INT8 output is therefore 127 without multiplying.
+            else if (accumulator >= SATURATION_THRESHOLD) begin
 
                 relu_requantize = 8'sd127;
 
@@ -209,11 +126,47 @@ module relu (
 
             else begin
 
-                // Rounded value is now guaranteed to be 0..127.
-                // Add one zero sign bit to form positive signed INT8.
+                // This branch guarantees 1 <= accumulator <= 60128,
+                // so the positive value fits in 16 bits.
+                positive_accumulator = accumulator[15:0];
 
-                relu_requantize =
-                    $signed({1'b0, rounded_value[6:0]});
+                // 16-bit value * 23-bit constant, held in 39 bits.
+                // The explicit zero extension preserves the full product.
+                product = {23'd0, positive_accumulator} *
+                          {16'd0, REQUANT_MULTIPLIER};
+
+                // Divide by 2^31 and retain the 31-bit remainder.
+                quotient = product[RIGHT_SHIFT +: 8];
+                remainder = product[30:0];
+                rounded_value = quotient;
+
+                // Round-to-nearest, ties-to-even.
+                if (remainder > ROUND_HALF) begin
+
+                    rounded_value = quotient + 8'd1;
+
+                end
+
+                else if ((remainder == ROUND_HALF) && quotient[0]) begin
+
+                    rounded_value = quotient + 8'd1;
+
+                end
+
+                // Defensive saturation check; reachable values in this
+                // branch are already guaranteed to round to <= 127.
+                if (rounded_value > 8'd127) begin
+
+                    relu_requantize = 8'sd127;
+
+                end
+
+                else begin
+
+                    relu_requantize =
+                        $signed({1'b0, rounded_value[6:0]});
+
+                end
 
             end
 

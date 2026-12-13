@@ -1,0 +1,32 @@
+VCD info: dumpfile simulation/waveform/tb_relu.vcd opened for output.
+
+==============================================
+STARTING RELU REGRESSION
+==============================================
+Input progress: 3600 / 25923
+Input progress: 7200 / 25923
+Input progress: 10800 / 25923
+Input progress: 14400 / 25923
+Input progress: 18000 / 25923
+Input progress: 21600 / 25923
+Input progress: 25200 / 25923
+
+================================================
+RELU REGRESSION SUMMARY
+================================================
+Golden outputs checked : 25920 / 25920
+Directed tests          : 3 / 3
+Total outputs checked  : 25923 / 25923
+Total errors            : 0
+Backpressure events     : 25923
+Backpressure cycles     : 181459
+Backpressure errors     : 0
+
+RELU REGRESSION: PASS
+Golden model comparison: PASS
+Negative input handling: PASS
+Zero input handling: PASS
+INT8 saturation: PASS
+Valid/ready backpressure: PASS
+================================================
+testbench/tb_relu.sv:505: $finish called at 2073935000 (1ps)

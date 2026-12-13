@@ -1,0 +1,1 @@
+openroad -exit -no_splash -metrics /mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_full_pnr_v1/18-openroad-cutrows/or_metrics_out.json /nix/store/1pkfh3p98m8i3jp642n3bznpjfq65i6m-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/openroad/cut_rows.tcl

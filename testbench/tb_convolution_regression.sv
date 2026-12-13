@@ -77,6 +77,14 @@ module tb_convolution_regression;
     integer total_outputs;
     integer total_errors;
 
+    integer bp_cycle_count;
+    integer bp_stall_cycles;
+    integer bp_stability_errors;
+
+    reg bp_stall_active;
+    reg signed [31:0] bp_held_data;
+    reg [6:0] bp_held_index;
+
 
     // ========================================================
     // 4. MODULE INSTANTIATION
@@ -186,6 +194,47 @@ module tb_convolution_regression;
     // 7. TASK: RUN ONE COMPLETE IMAGE
     // ========================================================
 
+    // Deterministic output backpressure
+    always @(negedge clk) begin
+        if (!rst_n)
+            out_ready = 1'b1;
+        else
+            out_ready = ((bp_cycle_count % 17) < 5);
+    end
+
+    // Output stability monitor
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            bp_cycle_count = 0;
+            bp_stall_cycles = 0;
+            bp_stability_errors = 0;
+            bp_stall_active = 0;
+            bp_held_data = 0;
+            bp_held_index = 0;
+        end
+        else begin
+            bp_cycle_count = bp_cycle_count + 1;
+
+            if (bp_stall_active) begin
+                if (out_valid !== 1'b1 ||
+                    out_data !== bp_held_data ||
+                    out_index !== bp_held_index) begin
+                    bp_stability_errors = bp_stability_errors + 1;
+                    $display("CONV STABILITY ERROR cycle=%0d", bp_cycle_count);
+                end
+            end
+
+            if (out_valid && !out_ready) begin
+                bp_held_data = out_data;
+                bp_held_index = out_index;
+                bp_stall_active = 1'b1;
+                bp_stall_cycles = bp_stall_cycles + 1;
+            end
+            else begin
+                bp_stall_active = 1'b0;
+            end
+        end
+    end
     task automatic run_one_sample (
         input integer current_sample
     );
@@ -240,18 +289,9 @@ module tb_convolution_regression;
 
             while (done !== 1'b1) begin
 
-                // Sample at falling edge.
-                // out_valid remains stable during the cycle
-                // in which the output is offered.
-
-                @(negedge clk);
-
+                // Sample valid-ready handshake at rising edge.
+                @(posedge clk);
                 cycle_count = cycle_count + 1;
-
-
-                // --------------------------------------------
-                // Check valid output handshake.
-                // --------------------------------------------
 
                 if (
                     out_valid === 1'b1 &&
@@ -350,7 +390,7 @@ module tb_convolution_regression;
                 // clock cycles in this architecture.
                 // --------------------------------------------
 
-                if (cycle_count > 1200) begin
+                if (cycle_count > 3000) begin
 
                     $fatal(
                         1,
@@ -403,6 +443,10 @@ module tb_convolution_regression;
 
         total_outputs = 0;
         total_errors = 0;
+        bp_cycle_count = 0;
+        bp_stall_cycles = 0;
+        bp_stability_errors = 0;
+        bp_stall_active = 0;
 
         for (integer j = 0; j < 64; j = j + 1) begin
             sample_pixels[j] = 8'sd0;
@@ -441,7 +485,7 @@ module tb_convolution_regression;
 
         $display("");
         $display("================================================");
-        $display("Stage 3.3.3 — Full Convolution Regression");
+        $display("Stage 3.3.3 ??? Full Convolution Regression");
         $display("================================================");
 
         for (
@@ -479,6 +523,15 @@ module tb_convolution_regression;
 
         $display("Images processed : %0d / 360", sample_index);
         $display("Outputs checked  : %0d / 25920", total_outputs);
+        $display("Backpressure stall cycles: %0d", bp_stall_cycles);
+        $display("Stability errors          : %0d", bp_stability_errors);
+
+        if (bp_stall_cycles == 0)
+            total_errors = total_errors + 1;
+
+        if (bp_stability_errors != 0)
+            total_errors = total_errors + bp_stability_errors;
+
         $display("Total errors     : %0d", total_errors);
 
         if (
@@ -507,3 +560,7 @@ module tb_convolution_regression;
     end
 
 endmodule
+
+
+
+

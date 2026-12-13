@@ -1,0 +1,9 @@
+{
+    "json_h": "/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/cnn_rtl_patch_candidate_synth_v1/05-yosys-jsonheader/cnn_top.h.json",
+    "metrics": {
+        "design__lint_error__count": 0,
+        "design__lint_timing_construct__count": 0,
+        "design__lint_warning__count": 448,
+        "design__inferred_latch__count": 0
+    }
+}

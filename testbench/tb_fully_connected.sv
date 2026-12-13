@@ -123,6 +123,14 @@ module tb_fully_connected;
     integer index_errors;
     integer value_errors;
 
+    integer cycle_count;
+    integer stall_cycles;
+    integer stability_errors;
+
+    reg stall_active;
+    reg signed [31:0] held_score;
+    reg [3:0] held_score_index;
+
 
     // --------------------------------------------------------
     // 10. CLOCK GENERATOR
@@ -135,6 +143,58 @@ module tb_fully_connected;
 
 
     // --------------------------------------------------------
+    // --------------------------------------------------------
+    // 10A. DETERMINISTIC OUTPUT BACKPRESSURE
+    // --------------------------------------------------------
+
+    always @(negedge clk) begin
+        if (!rst_n)
+            score_ready = 1'b1;
+        else
+            score_ready = ((cycle_count % 13) < 4);
+    end
+
+    // --------------------------------------------------------
+    // 10B. OUTPUT STABILITY MONITOR
+    // --------------------------------------------------------
+
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            cycle_count = 0;
+            stall_cycles = 0;
+            stability_errors = 0;
+            stall_active = 0;
+            held_score = 0;
+            held_score_index = 0;
+        end
+        else begin
+            cycle_count = cycle_count + 1;
+
+            if (stall_active) begin
+                if (score_valid !== 1'b1 ||
+                    score_data !== held_score ||
+                    score_index !== held_score_index) begin
+
+                    stability_errors = stability_errors + 1;
+
+                    $display(
+                        "BACKPRESSURE STABILITY ERROR at cycle %0d",
+                        cycle_count
+                    );
+                end
+            end
+
+            if (score_valid && !score_ready) begin
+                held_score = score_data;
+                held_score_index = score_index;
+                stall_active = 1;
+                stall_cycles = stall_cycles + 1;
+            end
+            else begin
+                stall_active = 0;
+            end
+        end
+    end
     // 11. FULLY CONNECTED MODULE
     // --------------------------------------------------------
 
@@ -358,6 +418,10 @@ module tb_fully_connected;
         total_errors = 0;
         index_errors = 0;
         value_errors = 0;
+        cycle_count = 0;
+        stall_cycles = 0;
+        stability_errors = 0;
+        stall_active = 0;
 
 
         // ----------------------------------------------------
@@ -484,6 +548,15 @@ module tb_fully_connected;
 
         $display("Index errors     : %0d", index_errors);
         $display("Value errors     : %0d", value_errors);
+        $display("Backpressure stall cycles: %0d", stall_cycles);
+        $display("Stability errors          : %0d", stability_errors);
+
+        if (stall_cycles == 0)
+            total_errors = total_errors + 1;
+
+        if (stability_errors != 0)
+            total_errors = total_errors + stability_errors;
+
         $display("Total errors     : %0d", total_errors);
 
 
@@ -503,6 +576,7 @@ module tb_fully_connected;
 
             $display("");
             $display("FULLY CONNECTED REGRESSION: FAIL");
+            $fatal(1, "FC BACKPRESSURE REGRESSION FAILED");
 
         end
 
@@ -531,3 +605,4 @@ module tb_fully_connected;
     end
 
 endmodule
+

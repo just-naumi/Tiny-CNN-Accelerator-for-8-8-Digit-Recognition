@@ -1,0 +1,50 @@
+[15:28:25] INFO     Starting a new run of the 'Classic' flow with the tag 'cnn_synth_precheck'.                                       flow.py:654
+[15:28:25] INFO     Starting…                                                                                                   sequential.py:339
+──────────────────────────────────────────────────────────────── Verilator Lint ─────────────────────────────────────────────────────────────────
+[15:28:25] VERBOSE  Running 'Verilator.Lint' at 'librelane/cnn_accelerator/runs/cnn_synth_precheck/01-verilator-lint'…               step.py:1138
+[15:28:25] ERROR    Failed to pre-process input models for linting with Yosys: Command                                             toolbox.py:509
+                    '['/nix/store/vqq4mi8prw8x5rfwz7b3136rqi8v70m7-yosys-with-plugins-0.62-python3-3.13.9-env/bin/yosys', '-p',                  
+                    '\n                    verilog_defines -DUSE_POWER_PINS;\nread_verilog -sv -lib /mnt/d/My Project/Chip                       
+                    Design/librelane/cnn_accelerator/runs/cnn_synth_precheck/tmp/96f7c38798a5401bbf6859062f5db699.bb.v;\n\n                      
+                    blackbox;\n                    write_verilog -noattr -noexpr -nohex -nodec -defparam -blackboxes /mnt/d/My                   
+                    Project/Chip                                                                                                                 
+                    Design/librelane/cnn_accelerator/runs/cnn_synth_precheck/tmp/96f7c38798a5401bbf6859062f5db699.bb.v;\n                        
+                    ']' returned non-zero exit status 1.                                                                                         
+[15:28:25] ERROR                                                                                                                   toolbox.py:510
+                     /----------------------------------------------------------------------------\                                              
+                     |  yosys -- Yosys Open SYnthesis Suite                                       |                                              
+                     |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |                                              
+                     |  Distributed under an ISC-like license, type "license" to see terms        |                                              
+                     \----------------------------------------------------------------------------/                                              
+                     Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)                                    
+                                                                                                                                                 
+                    -- Running command `                                                                                                         
+                                        verilog_defines -DUSE_POWER_PINS;                                                                        
+                    read_verilog -sv -lib /mnt/d/My Project/Chip                                                                                 
+                    Design/librelane/cnn_accelerator/runs/cnn_synth_precheck/tmp/96f7c38798a5401bbf6859062f5db699.bb.v;                          
+                                                                                                                                                 
+                                        blackbox;                                                                                                
+                                        write_verilog -noattr -noexpr -nohex -nodec -defparam -blackboxes /mnt/d/My Project/Chip                 
+                    Design/librelane/cnn_accelerator/runs/cnn_synth_precheck/tmp/96f7c38798a5401bbf6859062f5db699.bb.v;                          
+                                        ' --                                                                                                     
+                    ERROR: File `/mnt/d/My' not found or is a directory                                                                          
+                                                                                                                                                 
+[15:28:25] ERROR    Will attempt to load models into linter as-is.                                                                 toolbox.py:511
+[15:28:25] VERBOSE  Logging subprocess to 'librelane/cnn_accelerator/runs/cnn_synth_precheck/01-verilator-lint/verilator-lint.log'…  step.py:1338
+%Error: /mnt/d/My Project/Chip Design/librelane/cnn_accelerator/runs/cnn_synth_precheck/tmp/96f7c38798a5401bbf6859062f5db699.bb.v:998:40: Can't  
+resolve module reference: 'sky130_fd_sc_hd__udp_pwrgood_pp$PG'                                                                                   
+  998 |     sky130_fd_sc_hd__udp_pwrgood_pp$PG pwrgood_pp0 (pwrgood_pp0_out_X, or0_out_X, VPWR, VGND);                                           
+      |                                        ^~~~~~~~~~~                                                                                       
+        ... See the manual at https://verilator.org/verilator_doc.html?v=5.044 for more assistance.                                              
+%Error: Exiting due to 1 error(s)                                                                                                                
+────────────────────────────────────────────────────────── Lint Timing Errors Checker ───────────────────────────────────────────────────────────
+[15:28:26] VERBOSE  Running 'Checker.LintTimingConstructs' at                                                                        step.py:1138
+                    'librelane/cnn_accelerator/runs/cnn_synth_precheck/02-checker-linttimingconstructs'…                                         
+[15:28:26] INFO     Check for Lint Timing Errors clear.                                                                            checker.py:412
+────────────────────────────────────────────────────────────── Lint Errors Checker ──────────────────────────────────────────────────────────────
+[15:28:26] VERBOSE  Running 'Checker.LintErrors' at 'librelane/cnn_accelerator/runs/cnn_synth_precheck/03-checker-linterrors'…       step.py:1138
+[15:28:26] ERROR    1 Lint errors found.                                                                                           checker.py:127
+Classic - Stage 3 - Lint Errors Checker ━                                         2/80 0:00:01
+[15:28:26] ERROR    The following error was encountered while running the flow:                                                   __main__.py:189
+                    1 Lint errors found.                                                                                                         
+[15:28:26] ERROR    LibreLane will now quit.                                                                                      __main__.py:190
