@@ -21,8 +21,8 @@ import numpy as np  # Mengimpor NumPy untuk array integer (int8, int32) dan pemu
 from sklearn.datasets import load_digits  # Memuat dataset angka 8x8 asli (nilai piksel 0..16)
 from sklearn.model_selection import train_test_split  # Mengambil 360 gambar test yang sama seperti training
 
-BASE_DIR = Path(__file__).resolve().parent  # Folder tempat script berada (model/)
-ARTIFACT_DIR = BASE_DIR / "artifacts"  # Folder model/artifacts/
+BASE_DIR = Path(__file__).resolve().parent
+ARTIFACT_DIR = BASE_DIR.parent / "model" / "artifacts"
 QUANT_DIR = ARTIFACT_DIR / "quantized"  # Folder model/artifacts/quantized/
 
 PARAMS_PATH = QUANT_DIR / "quantization_params.json"  # File skala, multiplier, shift dari Tahap 2C.3

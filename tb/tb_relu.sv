@@ -342,17 +342,17 @@ module tb_relu;
         watchdog_count = 0;
 
         // Generate waveform.
-        $dumpfile("simulation/waveform/tb_relu.vcd");
+        $dumpfile("tb/waveforms/tb_relu.vcd");
         $dumpvars(0, dut);
 
         // Load Python Golden Model reference files.
         $readmemh(
-            "testbench/test_vectors/expected_conv_acc.mem",
+            "tb/test_vectors/expected_conv_acc.mem",
             expected_conv_acc
         );
 
         $readmemh(
-            "testbench/test_vectors/expected_conv_activation.mem",
+            "tb/test_vectors/expected_conv_activation.mem",
             expected_conv_activation
         );
 

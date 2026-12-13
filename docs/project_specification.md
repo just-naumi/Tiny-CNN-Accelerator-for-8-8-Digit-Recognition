@@ -131,7 +131,7 @@ Chip Design/
 │   ├── evaluate_model.py
 │   ├── quantize_model.py
 │   └── export_weights.py
-├── rtl/
+├── src/
 │   ├── tiny_cnn_core.sv
 │   ├── control_fsm.sv
 │   ├── input_buffer.sv
@@ -142,13 +142,14 @@ Chip Design/
 │   ├── max_pool.sv
 │   ├── fully_connected.sv
 │   └── argmax.sv
-├── testbench/
+├── tb/
 │   ├── tb_tiny_cnn.sv
 │   ├── golden_model.py
-│   └── test_vectors/
-├── simulation/
-│   ├── run_sim.sh
-│   └── waveform/
+│   ├── test_vectors/
+│   └── waveforms/
+├── fpga/
+│   └── (vendor wrapper, constraints, bitstream, and demo evidence)
 └── librelane/
-    └── config.json
+    ├── config.json
+    └── runs/
 ```

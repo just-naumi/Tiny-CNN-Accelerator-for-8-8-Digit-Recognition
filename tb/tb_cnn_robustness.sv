@@ -278,12 +278,12 @@ module tb_cnn_robustness;
         $display("[SETUP] Loading golden vectors...");
 
         $readmemh(
-            "testbench/test_vectors/input_images.mem",
+            "tb/test_vectors/input_images.mem",
             input_mem
         );
 
         $readmemh(
-            "testbench/test_vectors/expected_classes.mem",
+            "tb/test_vectors/expected_classes.mem",
             expected_class_mem
         );
 

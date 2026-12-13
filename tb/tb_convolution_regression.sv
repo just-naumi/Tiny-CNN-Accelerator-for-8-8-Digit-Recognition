@@ -458,12 +458,12 @@ module tb_convolution_regression;
         // ----------------------------------------------------
 
         $readmemh(
-            "testbench/test_vectors/input_images.mem",
+            "tb/test_vectors/input_images.mem",
             input_images_mem
         );
 
         $readmemh(
-            "testbench/test_vectors/expected_conv_acc.mem",
+            "tb/test_vectors/expected_conv_acc.mem",
             expected_conv_acc_mem
         );
 

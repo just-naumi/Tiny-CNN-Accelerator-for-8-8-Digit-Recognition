@@ -73,12 +73,12 @@ module tb_max_pool;
     initial begin
 
         $readmemh(
-            "testbench/test_vectors/expected_conv_activation.mem",
+            "tb/test_vectors/expected_conv_activation.mem",
             input_mem
         );
 
         $readmemh(
-            "testbench/test_vectors/expected_pool.mem",
+            "tb/test_vectors/expected_pool.mem",
             expected_mem
         );
 

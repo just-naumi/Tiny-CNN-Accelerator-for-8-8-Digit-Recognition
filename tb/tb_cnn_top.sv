@@ -389,12 +389,12 @@ module tb_cnn_top;
         $display("Loading input and expected class vectors...");
 
         $readmemh(
-            "testbench/test_vectors/input_images.mem",
+            "tb/test_vectors/input_images.mem",
             input_mem
         );
 
         $readmemh(
-            "testbench/test_vectors/expected_classes.mem",
+            "tb/test_vectors/expected_classes.mem",
             expected_class_mem
         );
 
@@ -768,7 +768,7 @@ module tb_cnn_top;
 
     end
 
-`include "testbench/fsm_coverage_monitor.svh"
+`include "tb/fsm_coverage_monitor.svh"
 
 endmodule
 

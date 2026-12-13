@@ -2,24 +2,27 @@
 
 Script ini menjalankan integer_inference(..., return_trace=True) pada 360 gambar uji,
 lalu mengekspor setiap tahap (input, conv_acc, conv_activation, maxpool, fc_scores, classes)
-ke format hexadecimal two's complement (.mem) di testbench/test_vectors/ untuk $readmemh.
+ke format hexadecimal two's complement (.mem) di tb/test_vectors/ untuk $readmemh.
 """
 
+import sys
 from pathlib import Path  # Mengimpor Path untuk mengelola alamat folder/file lintas OS
+
+BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
+sys.path.insert(0, str(ROOT_DIR / "tb"))
 
 import numpy as np  # Mengimpor NumPy untuk meratakan tensor (C-order)
 
 # Mengambil fungsi-fungsi dari Integer Golden Model (Tahap 2C.4) dan konverter HEX (Tahap 2C.6)
 from export_weights_mem import signed_to_hex
-from integer_golden_model import (
+from golden_model import (
     integer_inference,
     load_integer_parameters,
     load_test_partition,
 )
 
-BASE_DIR = Path(__file__).resolve().parent  # Folder model/
-ROOT_DIR = BASE_DIR.parent  # Folder root repository
-VECTORS_DIR = ROOT_DIR / "testbench" / "test_vectors"  # Folder tujuan testbench/test_vectors/
+VECTORS_DIR = ROOT_DIR / "tb" / "test_vectors"
 
 
 def main():
@@ -27,7 +30,7 @@ def main():
     params, arrays = load_integer_parameters()  # Muat bobot INT8/INT32 & skala kuantisasi
     images, _labels = load_test_partition()  # Muat 360 gambar uji (8x8 piksel 0..16)
 
-    VECTORS_DIR.mkdir(parents=True, exist_ok=True)  # Pastikan folder testbench/test_vectors/ ada
+    VECTORS_DIR.mkdir(parents=True, exist_ok=True)
 
     # List penampung baris HEX untuk masing-masing dari 6 file .mem
     input_lines = []            # 360 * 64 = 23.040 baris (8-bit signed HEX)
@@ -65,7 +68,7 @@ def main():
         # 6. Expected class 0..9 -> 1 word (2-digit HEX: 00..09)
         class_lines.append(f"{int(predicted_class):02X}")
 
-    # Tulis keenam file .mem ke testbench/test_vectors/
+    # Tulis keenam file .mem ke tb/test_vectors/
     outputs = {
         "input_images.mem": input_lines,
         "expected_conv_acc.mem": conv_acc_lines,

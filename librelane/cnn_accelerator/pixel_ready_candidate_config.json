@@ -1,14 +1,14 @@
 {
     "DESIGN_NAME": "cnn_top",
     "VERILOG_FILES": [
-        "/mnt/d/CNNChipDesign/rtl/mac_unit.sv",
-        "/mnt/d/CNNChipDesign/rtl/weight_rom.sv",
-        "/mnt/d/CNNChipDesign/rtl/convolution.sv",
-        "/mnt/d/CNNChipDesign/rtl/relu.sv",
-        "/mnt/d/CNNChipDesign/rtl/max_pool.sv",
-        "/mnt/d/CNNChipDesign/rtl/fully_connected.sv",
-        "/mnt/d/CNNChipDesign/rtl/argmax.sv",
-        "/mnt/d/CNNChipDesign/rtl/cnn_top.sv"
+        "dir::../../src/mac_unit.sv",
+        "dir::../../src/weight_rom.sv",
+        "dir::../../src/convolution.sv",
+        "dir::../../src/relu.sv",
+        "dir::../../src/max_pool.sv",
+        "dir::../../src/fully_connected.sv",
+        "dir::../../src/argmax.sv",
+        "dir::../../src/cnn_top.sv"
     ],
     "CLOCK_PORT": "clk",
     "CLOCK_PERIOD": 100.0,

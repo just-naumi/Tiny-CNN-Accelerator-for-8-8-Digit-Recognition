@@ -435,12 +435,12 @@ module tb_fully_connected;
         $display("Loading golden model memories...");
 
         $readmemh(
-            "testbench/test_vectors/expected_pool.mem",
+            "tb/test_vectors/expected_pool.mem",
             pool_mem
         );
 
         $readmemh(
-            "testbench/test_vectors/expected_fc_scores.mem",
+            "tb/test_vectors/expected_fc_scores.mem",
             expected_score_mem
         );
 

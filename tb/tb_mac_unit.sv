@@ -107,7 +107,7 @@ module tb_mac_unit;
         checks        = 0;
         errors        = 0;
 
-        $dumpfile("simulation/waveform/tb_mac_unit.vcd");
+        $dumpfile("tb/waveforms/tb_mac_unit.vcd");
         $dumpvars(0, tb_mac_unit);
 
         // TEST 1: Reset asinkron

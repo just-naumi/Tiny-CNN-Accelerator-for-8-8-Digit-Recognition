@@ -163,7 +163,7 @@ module tb_argmax;
     // ========================================================
     initial begin
 
-        $dumpfile("simulation/waveform/tb_argmax.vcd");
+        $dumpfile("tb/waveforms/tb_argmax.vcd");
         $dumpvars(0, tb_argmax);
 
         // ----------------------------------------------------
@@ -190,12 +190,12 @@ module tb_argmax;
         $display("Loading golden model memories...");
 
         $readmemh(
-            "testbench/test_vectors/expected_fc_scores.mem",
+            "tb/test_vectors/expected_fc_scores.mem",
             fc_score_mem
         );
 
         $readmemh(
-            "testbench/test_vectors/expected_classes.mem",
+            "tb/test_vectors/expected_classes.mem",
             expected_class_mem
         );
 

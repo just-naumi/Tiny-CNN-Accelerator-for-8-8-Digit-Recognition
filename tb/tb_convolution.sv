@@ -112,12 +112,12 @@ module tb_convolution;
         outputs_received = 0;
         errors           = 0;
 
-        $dumpfile("simulation/waveform/tb_convolution.vcd");
+        $dumpfile("tb/waveforms/tb_convolution.vcd");
         $dumpvars(0, tb_convolution);
 
         // Muat test vector dari Python Golden Model
-        $readmemh("testbench/test_vectors/input_images.mem", input_images_mem);
-        $readmemh("testbench/test_vectors/expected_conv_acc.mem", expected_conv_acc_mem);
+        $readmemh("tb/test_vectors/input_images.mem", input_images_mem);
+        $readmemh("tb/test_vectors/expected_conv_acc.mem", expected_conv_acc_mem);
 
         // Salin 64 piksel gambar sampel ke-0 ke sample_pixels
         for (i = 0; i < 64; i = i + 1) begin

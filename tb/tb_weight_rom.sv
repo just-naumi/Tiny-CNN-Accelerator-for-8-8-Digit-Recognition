@@ -62,7 +62,7 @@ module tb_weight_rom;
         fc_b_addr   = 0;
 
         // Rekam seluruh sinyal ke file VCD agar bisa dibuka di GTKWave
-        $dumpfile("simulation/waveform/tb_weight_rom.vcd");
+        $dumpfile("tb/waveforms/tb_weight_rom.vcd");
         $dumpvars(0, tb_weight_rom);
 
         // Muat file .mem ke array pembanding di testbench
