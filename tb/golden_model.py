@@ -22,8 +22,8 @@ from sklearn.datasets import load_digits  # Memuat dataset angka 8x8 asli (nilai
 from sklearn.model_selection import train_test_split  # Mengambil 360 gambar test yang sama seperti training
 
 BASE_DIR = Path(__file__).resolve().parent
-ARTIFACT_DIR = BASE_DIR.parent / "model" / "artifacts"
-QUANT_DIR = ARTIFACT_DIR / "quantized"  # Folder model/artifacts/quantized/
+ARTIFACT_DIR = BASE_DIR / "golden_artifacts"
+QUANT_DIR = ARTIFACT_DIR / "quantized"
 
 PARAMS_PATH = QUANT_DIR / "quantization_params.json"  # File skala, multiplier, shift dari Tahap 2C.3
 CONV_WEIGHTS_PATH = QUANT_DIR / "conv_weights_int8.npy"  # File 18 bobot Conv INT8

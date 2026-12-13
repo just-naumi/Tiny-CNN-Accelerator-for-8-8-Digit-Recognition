@@ -5,12 +5,9 @@ lalu mengekspor setiap tahap (input, conv_acc, conv_activation, maxpool, fc_scor
 ke format hexadecimal two's complement (.mem) di tb/test_vectors/ untuk $readmemh.
 """
 
-import sys
 from pathlib import Path  # Mengimpor Path untuk mengelola alamat folder/file lintas OS
 
 BASE_DIR = Path(__file__).resolve().parent
-ROOT_DIR = BASE_DIR.parent
-sys.path.insert(0, str(ROOT_DIR / "tb"))
 
 import numpy as np  # Mengimpor NumPy untuk meratakan tensor (C-order)
 
@@ -22,7 +19,7 @@ from golden_model import (
     load_test_partition,
 )
 
-VECTORS_DIR = ROOT_DIR / "tb" / "test_vectors"
+VECTORS_DIR = BASE_DIR / "test_vectors"
 
 
 def main():

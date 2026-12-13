@@ -13,8 +13,8 @@ import numpy as np  # Mengimpor NumPy untuk membaca file .npy dan memvalidasi be
 # ============================================================
 # 1. KONFIGURASI PATH
 # ============================================================
-BASE_DIR = Path(__file__).resolve().parent  # Folder tempat script berada (model/)
-QUANT_DIR = BASE_DIR / "artifacts" / "quantized"  # Folder model/artifacts/quantized/
+BASE_DIR = Path(__file__).resolve().parent
+QUANT_DIR = BASE_DIR / "golden_artifacts" / "quantized"
 REPORT_PATH = QUANT_DIR / "weight_export_report.json"  # File laporan JSON hasil ekspor
 
 # ============================================================
