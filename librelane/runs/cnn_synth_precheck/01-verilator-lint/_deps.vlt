@@ -1,5 +1,0 @@
-`verilator_config
-lint_off -rule DECLFILENAME
-lint_off -rule EOFNEWLINE
-lint_off -rule UNDRIVEN -file "/mnt/d/My Project/Chip Design/librelane/cnn_accelerator/runs/cnn_synth_precheck/tmp/96f7c38798a5401bbf6859062f5db699.bb.v"
-lint_off -rule UNUSEDSIGNAL -file "/mnt/d/My Project/Chip Design/librelane/cnn_accelerator/runs/cnn_synth_precheck/tmp/96f7c38798a5401bbf6859062f5db699.bb.v"

@@ -1,5 +1,0 @@
-%Error: /mnt/d/My Project/Chip Design/librelane/cnn_accelerator/runs/cnn_synth_precheck/tmp/96f7c38798a5401bbf6859062f5db699.bb.v:998:40: Can't resolve module reference: 'sky130_fd_sc_hd__udp_pwrgood_pp$PG'
-  998 |     sky130_fd_sc_hd__udp_pwrgood_pp$PG pwrgood_pp0 (pwrgood_pp0_out_X, or0_out_X, VPWR, VGND);
-      |                                        ^~~~~~~~~~~
-        ... See the manual at https://verilator.org/verilator_doc.html?v=5.044 for more assistance.
-%Error: Exiting due to 1 error(s)

@@ -1,9 +1,0 @@
-{
-    "json_h": "/mnt/d/CNNChipDesign/librelane/cnn_accelerator/runs/pixel_ready_baseline_synth_v2/05-yosys-jsonheader/cnn_top.h.json",
-    "metrics": {
-        "design__lint_error__count": 0,
-        "design__lint_timing_construct__count": 0,
-        "design__lint_warning__count": 447,
-        "design__inferred_latch__count": 0
-    }
-}
