@@ -73,16 +73,12 @@ module relu (
 
     // Fixed-point multiplier from quantization_params.json.
 
-    localparam logic signed [63:0] REQUANT_MULTIPLIER =
+    localparam signed [63:0] REQUANT_MULTIPLIER =
         64'sd4553684;
-
-    // Right shift = 31 means division by 2^31.
 
     localparam integer RIGHT_SHIFT = 31;
 
-    // Halfway point for round-to-nearest.
-
-    localparam logic [30:0] ROUND_HALF =
+    localparam [30:0] ROUND_HALF =
         31'd1073741824;
 
 
@@ -90,27 +86,15 @@ module relu (
     // 5. REQUANTIZATION FUNCTION
     // ========================================================
 
-    function automatic logic signed [7:0] relu_requantize(
+    function automatic signed [7:0] relu_requantize;
 
-        input logic signed [31:0] accumulator
+        input signed [31:0] accumulator;
 
-    );
-
-        // Positive accumulator extended to signed INT64.
-        logic signed [63:0] positive_accumulator;
-
-        // 64-bit fixed-point multiplication result.
-        logic signed [63:0] product;
-
-        // Integer quotient after right shift.
-        logic [63:0] quotient;
-
-        // Remaining fractional bits.
-        logic [30:0] remainder;
-
-        // Rounded output before saturation.
-        logic [63:0] rounded_value;
-
+        reg signed [63:0] positive_accumulator;
+        reg signed [63:0] product;
+        reg [63:0] quotient;
+        reg [30:0] remainder;
+        reg [63:0] rounded_value;
 
         begin
 

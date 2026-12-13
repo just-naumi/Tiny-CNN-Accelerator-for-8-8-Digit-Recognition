@@ -93,7 +93,6 @@ module tb_fully_connected;
     wire signed [7:0] mac_operand_a;
     wire signed [7:0] mac_operand_b;
 
-    wire mac_acc_clear;
     wire mac_acc_load;
     wire mac_en;
 
@@ -168,7 +167,6 @@ module tb_fully_connected;
         .mac_operand_a(mac_operand_a),
         .mac_operand_b(mac_operand_b),
 
-        .mac_acc_clear(mac_acc_clear),
         .mac_acc_load(mac_acc_load),
         .mac_en(mac_en),
 
@@ -210,7 +208,7 @@ module tb_fully_connected;
         .clk(clk),
         .rst_n(rst_n),
 
-        .acc_clear(mac_acc_clear),
+        .acc_clear(1'b0),
 
         .acc_load(mac_acc_load),
         .acc_load_data(mac_acc_in),

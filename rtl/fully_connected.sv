@@ -87,7 +87,6 @@ module fully_connected (
     output wire signed [7:0] mac_operand_a,
     output wire signed [7:0] mac_operand_b,
 
-    output wire mac_acc_clear,
     output wire mac_acc_load,
     output wire mac_en,
 
@@ -175,14 +174,9 @@ module fully_connected (
     // 12. INTERNAL CONTROL REGISTERS
     // --------------------------------------------------------
 
-    // Indicates that all 18 features have been received.
-    reg features_loaded;
-
-    // Indicates that all 10 scores have been transmitted.
-    reg all_scores_sent;
-
     assign fc_w_addr =
-        (class_index * FEATURE_COUNT) + feature_index;
+        ({4'b0000, class_index} * 8'd18) +
+        {3'b000, feature_index};
 
     // Alamat bias sama dengan indeks kelas.
     assign fc_b_addr = class_index;
@@ -215,7 +209,7 @@ module fully_connected (
     // Index harus sesuai dengan urutan fitur yang diharapkan.
     assign in_ready =
         (state == STATE_LOAD_FEATURES) &&
-        (feature_count < FEATURE_COUNT) &&
+        (feature_count < 5'd18) &&
         (in_index == feature_count);
 
     // Score valid selama FC berada di STATE_OUTPUT.
@@ -223,10 +217,6 @@ module fully_connected (
 
     // Done aktif ketika seluruh 10 score sudah dikirim.
     assign done = (state == STATE_DONE);
-
-    // Accumulator tidak perlu di-clear karena setiap kelas
-    // memulai perhitungan dengan memuat bias.
-    assign mac_acc_clear = 1'b0;
 
     // Muat bias tepat selama satu siklus BIAS_LOAD.
     assign mac_acc_load = (state == STATE_BIAS_LOAD);
@@ -254,9 +244,6 @@ module fully_connected (
             feature_index <= 5'd0;
             score_count   <= 4'd0;
 
-            features_loaded <= 1'b0;
-            all_scores_sent <= 1'b0;
-
         end else begin
 
             // ------------------------------------------------
@@ -278,9 +265,6 @@ module fully_connected (
                         feature_index <= 5'd0;
                         score_count   <= 4'd0;
 
-                        features_loaded <= 1'b0;
-                        all_scores_sent <= 1'b0;
-
                         state <= STATE_LOAD_FEATURES;
 
                     end
@@ -299,11 +283,9 @@ module fully_connected (
 
                         feature_buffer[feature_count] <= in_data;
 
-                        if (feature_count == FEATURE_COUNT - 1) begin
+                        if (feature_count == 5'd17) begin
 
                             feature_count <= feature_count + 1'b1;
-
-                            features_loaded <= 1'b1;
 
                             class_index   <= 4'd0;
                             feature_index <= 5'd0;
@@ -354,7 +336,7 @@ module fully_connected (
                     // Alamat bobot:
                     // class_index * 18 + feature_index
 
-                    if (feature_index == FEATURE_COUNT - 1) begin
+                    if (feature_index == 5'd17) begin
 
                         // MAC fitur ke-17 tetap dieksekusi
                         // pada tepi clock ini.
@@ -394,7 +376,7 @@ module fully_connected (
 
                 STATE_NEXT_CLASS: begin
 
-                    if (class_index == CLASS_COUNT - 1) begin
+                    if (class_index == 4'd9) begin
 
                         // Seluruh kelas sudah selesai.
                         score_count <= 4'd0;
@@ -424,9 +406,7 @@ module fully_connected (
                     // Score hanya berpindah ketika handshake.
                     if (score_valid && score_ready) begin
 
-                        if (score_count == CLASS_COUNT - 1) begin
-
-                            all_scores_sent <= 1'b1;
+                        if (score_count == 4'd9) begin
 
                             state <= STATE_DONE;
 

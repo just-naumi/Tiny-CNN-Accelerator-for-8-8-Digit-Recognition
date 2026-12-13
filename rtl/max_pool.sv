@@ -98,6 +98,7 @@ module max_pool (
     integer pool_y;
     integer pool_x;
     integer base_index;
+    integer output_count_int;
 
     reg signed [7:0] value_0;
     reg signed [7:0] value_1;
@@ -127,11 +128,14 @@ module max_pool (
 
     always @(*) begin
 
-        channel = output_count / 9;
+        // Perluas output_count menjadi 32-bit sebelum kalkulasi.
+        output_count_int = {27'b0, output_count};
 
-        pool_y = (output_count % 9) / 3;
+        channel = output_count_int / 9;
 
-        pool_x = output_count % 3;
+        pool_y = (output_count_int % 9) / 3;
+
+        pool_x = output_count_int % 3;
 
         // Calculate the top-left input address.
         base_index =
@@ -148,22 +152,17 @@ module max_pool (
 
         value_3 = activation_buffer[base_index + 7];
 
-        // Default maximum.
         maximum_value = value_0;
 
-        // Compare second value.
         if ($signed(value_1) > $signed(maximum_value))
             maximum_value = value_1;
 
-        // Compare third value.
         if ($signed(value_2) > $signed(maximum_value))
             maximum_value = value_2;
 
-        // Compare fourth value.
         if ($signed(value_3) > $signed(maximum_value))
             maximum_value = value_3;
 
-        // Output selected maximum.
         out_data = maximum_value;
 
     end
@@ -199,7 +198,7 @@ module max_pool (
                     if (in_valid && in_ready) begin
 
                         // Store activation at its input index.
-                        if (in_index < INPUT_SIZE) begin
+                        if (in_index < 7'd72) begin
 
                             activation_buffer[in_index] <= in_data;
 
@@ -209,7 +208,7 @@ module max_pool (
                         input_count <= input_count + 1'b1;
 
                         // After 72 inputs, begin pooling.
-                        if (input_count == INPUT_SIZE - 1) begin
+                        if (input_count == 7'd71) begin
 
                             state        <= STATE_POOL;
 
@@ -233,7 +232,7 @@ module max_pool (
                     if (out_valid && out_ready) begin
 
                         // Check whether all outputs are sent.
-                        if (output_count == OUTPUT_SIZE - 1) begin
+                        if (output_count == 5'd17) begin
 
                             // Return to input collection.
                             state        <= STATE_COLLECT;

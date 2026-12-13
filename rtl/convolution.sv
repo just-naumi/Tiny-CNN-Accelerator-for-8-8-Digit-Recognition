@@ -45,16 +45,20 @@ module convolution (
     // ========================================================
     // 1. DEFINISI STATE FSM CONVOLUTION
     // ========================================================
-    typedef enum logic [2:0] {
-        IDLE       = 3'd0,  // Menunggu sinyal start
-        BIAS_LOAD  = 3'd1,  // Memuat bias filter ke Shared MAC
-        MAC_EXEC   = 3'd2,  // Menjalankan 9 kali perkalian-akumulasi kernel 3x3
-        OUTPUT     = 3'd3,  // Mengeluarkan 1 hasil accumulator melalui out_valid/out_ready
-        NEXT_PIXEL = 3'd4,  // Memajukan koordinat (out_x, out_y, out_channel)
-        DONE       = 3'd5   // Menandakan seluruh 72 output Conv selesai
-    } state_t;
 
-    state_t state, next_state;
+    // Encoding FSM menggunakan 3-bit.
+    // Dipertahankan sama dengan encoding sebelumnya.
+
+    localparam [2:0] IDLE       = 3'd0;
+    localparam [2:0] BIAS_LOAD  = 3'd1;
+    localparam [2:0] MAC_EXEC   = 3'd2;
+    localparam [2:0] OUTPUT     = 3'd3;
+    localparam [2:0] NEXT_PIXEL = 3'd4;
+    localparam [2:0] DONE       = 3'd5;
+
+    // Register state FSM.
+    reg [2:0] state;
+    reg [2:0] next_state;
 
     // ========================================================
     // 2. COUNTER KOORDINAT OUTPUT & KERNEL

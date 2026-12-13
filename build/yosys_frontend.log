@@ -1,0 +1,1423 @@
+
+-- Running command `
+read_verilog -sv rtl/weight_rom.sv
+read_verilog -sv rtl/mac_unit.sv
+read_verilog -sv rtl/convolution.sv
+read_verilog -sv rtl/relu.sv
+read_verilog -sv rtl/max_pool.sv
+read_verilog -sv rtl/fully_connected.sv
+read_verilog -sv rtl/argmax.sv
+read_verilog -sv rtl/cnn_top.sv
+hierarchy -check -top cnn_top
+proc
+check
+' --
+
+1. Executing Verilog-2005 frontend: rtl/weight_rom.sv
+Parsing SystemVerilog input from `rtl/weight_rom.sv' to AST representation.
+Generating RTLIL representation for module `\weight_rom'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/mac_unit.sv
+Parsing SystemVerilog input from `rtl/mac_unit.sv' to AST representation.
+Generating RTLIL representation for module `\mac_unit'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/convolution.sv
+Parsing SystemVerilog input from `rtl/convolution.sv' to AST representation.
+Generating RTLIL representation for module `\convolution'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/relu.sv
+Parsing SystemVerilog input from `rtl/relu.sv' to AST representation.
+Generating RTLIL representation for module `\relu'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/max_pool.sv
+Parsing SystemVerilog input from `rtl/max_pool.sv' to AST representation.
+Generating RTLIL representation for module `\max_pool'.
+Warning: Replacing memory \activation_buffer with list of registers. See rtl/max_pool.sv:203
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/fully_connected.sv
+Parsing SystemVerilog input from `rtl/fully_connected.sv' to AST representation.
+Generating RTLIL representation for module `\fully_connected'.
+Warning: Replacing memory \score_buffer with list of registers. See rtl/fully_connected.sv:366
+Warning: Replacing memory \feature_buffer with list of registers. See rtl/fully_connected.sv:284
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/argmax.sv
+Parsing SystemVerilog input from `rtl/argmax.sv' to AST representation.
+Generating RTLIL representation for module `\argmax'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/cnn_top.sv
+Parsing SystemVerilog input from `rtl/cnn_top.sv' to AST representation.
+Generating RTLIL representation for module `\cnn_top'.
+Warning: Replacing memory \pixel_buffer with list of registers. See rtl/cnn_top.sv:512
+Successfully finished Verilog frontend.
+
+9. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1. Analyzing design hierarchy..
+Top module:  \cnn_top
+Used module:     \argmax
+Used module:     \fully_connected
+Used module:     \max_pool
+Used module:     \relu
+Used module:     \convolution
+Used module:     \mac_unit
+Used module:     \weight_rom
+
+9.2. Analyzing design hierarchy..
+Top module:  \cnn_top
+Used module:     \argmax
+Used module:     \fully_connected
+Used module:     \max_pool
+Used module:     \relu
+Used module:     \convolution
+Used module:     \mac_unit
+Used module:     \weight_rom
+Removed 0 unused modules.
+
+10. Executing PROC pass (convert processes to netlists).
+
+10.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `weight_rom.$proc$rtl/weight_rom.sv:65$30'.
+Cleaned up 0 empty switches.
+
+10.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/cnn_top.sv:20$267 in module cnn_top.
+Marked 1 switch rules as full_case in process $proc$rtl/cnn_top.sv:20$267 in module cnn_top.
+Marked 5 switch rules as full_case in process $proc$rtl/cnn_top.sv:478$252 in module cnn_top.
+Marked 1 switch rules as full_case in process $proc$rtl/cnn_top.sv:447$243 in module cnn_top.
+Marked 4 switch rules as full_case in process $proc$rtl/argmax.sv:75$224 in module argmax.
+Marked 1 switch rules as full_case in process $proc$rtl/fully_connected.sv:31$217 in module fully_connected.
+Marked 1 switch rules as full_case in process $proc$rtl/fully_connected.sv:31$214 in module fully_connected.
+Removed 1 dead cases from process $proc$rtl/fully_connected.sv:232$187 in module fully_connected.
+Marked 7 switch rules as full_case in process $proc$rtl/fully_connected.sv:232$187 in module fully_connected.
+Removed 1 dead cases from process $proc$rtl/max_pool.sv:174$153 in module max_pool.
+Marked 5 switch rules as full_case in process $proc$rtl/max_pool.sv:174$153 in module max_pool.
+Marked 7 switch rules as full_case in process $proc$rtl/max_pool.sv:129$125 in module max_pool.
+Marked 7 switch rules as full_case in process $proc$rtl/relu.sv:240$75 in module relu.
+Marked 5 switch rules as full_case in process $proc$rtl/convolution.sv:148$61 in module convolution.
+Marked 5 switch rules as full_case in process $proc$rtl/convolution.sv:75$40 in module convolution.
+Marked 3 switch rules as full_case in process $proc$rtl/mac_unit.sv:82$38 in module mac_unit.
+Removed 1 dead cases from process $proc$rtl/weight_rom.sv:76$5 in module weight_rom.
+Marked 8 switch rules as full_case in process $proc$rtl/weight_rom.sv:76$5 in module weight_rom.
+Removed a total of 4 dead cases.
+
+10.3. Executing PROC_INIT pass (extract init attributes).
+
+10.4. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+Found async reset \rst_n in `\argmax.$proc$rtl/argmax.sv:75$224'.
+Found async reset \rst_n in `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+Found async reset \rst_n in `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+Found async reset \rst_n in `\relu.$proc$rtl/relu.sv:240$75'.
+Found async reset \rst_n in `\convolution.$proc$rtl/convolution.sv:148$61'.
+Found async reset \rst_n in `\mac_unit.$proc$rtl/mac_unit.sv:82$38'.
+
+10.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cnn_top.$proc$rtl/cnn_top.sv:20$267'.
+     1/2: $1$mem2reg_rd$\pixel_buffer$rtl/cnn_top.sv:265$235_DATA[7:0]$269
+     2/2: $0$mem2reg_rd$\pixel_buffer$rtl/cnn_top.sv:265$235_DATA[7:0]$268
+Creating decoders for process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+     1/75: $3$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_ADDR[5:0]$261
+     2/75: $3$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_DATA[7:0]$262
+     3/75: $2$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_DATA[7:0]$259
+     4/75: $2$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_ADDR[5:0]$258
+     5/75: $1$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_DATA[7:0]$257
+     6/75: $1$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_ADDR[5:0]$256
+     7/75: $0$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_DATA[7:0]$254
+     8/75: $0$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_ADDR[5:0]$253
+     9/75: $0\pixel_buffer[63][7:0]
+    10/75: $0\pixel_buffer[62][7:0]
+    11/75: $0\pixel_buffer[61][7:0]
+    12/75: $0\pixel_buffer[60][7:0]
+    13/75: $0\pixel_buffer[59][7:0]
+    14/75: $0\pixel_buffer[58][7:0]
+    15/75: $0\pixel_buffer[57][7:0]
+    16/75: $0\pixel_buffer[56][7:0]
+    17/75: $0\pixel_buffer[55][7:0]
+    18/75: $0\pixel_buffer[54][7:0]
+    19/75: $0\pixel_buffer[53][7:0]
+    20/75: $0\pixel_buffer[52][7:0]
+    21/75: $0\pixel_buffer[51][7:0]
+    22/75: $0\pixel_buffer[50][7:0]
+    23/75: $0\pixel_buffer[49][7:0]
+    24/75: $0\pixel_buffer[48][7:0]
+    25/75: $0\pixel_buffer[47][7:0]
+    26/75: $0\pixel_buffer[46][7:0]
+    27/75: $0\pixel_buffer[45][7:0]
+    28/75: $0\pixel_buffer[44][7:0]
+    29/75: $0\pixel_buffer[43][7:0]
+    30/75: $0\pixel_buffer[42][7:0]
+    31/75: $0\pixel_buffer[41][7:0]
+    32/75: $0\pixel_buffer[40][7:0]
+    33/75: $0\pixel_buffer[39][7:0]
+    34/75: $0\pixel_buffer[38][7:0]
+    35/75: $0\pixel_buffer[37][7:0]
+    36/75: $0\pixel_buffer[36][7:0]
+    37/75: $0\pixel_buffer[35][7:0]
+    38/75: $0\pixel_buffer[34][7:0]
+    39/75: $0\pixel_buffer[33][7:0]
+    40/75: $0\pixel_buffer[32][7:0]
+    41/75: $0\pixel_buffer[31][7:0]
+    42/75: $0\pixel_buffer[30][7:0]
+    43/75: $0\pixel_buffer[29][7:0]
+    44/75: $0\pixel_buffer[28][7:0]
+    45/75: $0\pixel_buffer[27][7:0]
+    46/75: $0\pixel_buffer[26][7:0]
+    47/75: $0\pixel_buffer[25][7:0]
+    48/75: $0\pixel_buffer[24][7:0]
+    49/75: $0\pixel_buffer[23][7:0]
+    50/75: $0\pixel_buffer[22][7:0]
+    51/75: $0\pixel_buffer[21][7:0]
+    52/75: $0\pixel_buffer[20][7:0]
+    53/75: $0\pixel_buffer[19][7:0]
+    54/75: $0\pixel_buffer[18][7:0]
+    55/75: $0\pixel_buffer[17][7:0]
+    56/75: $0\pixel_buffer[16][7:0]
+    57/75: $0\pixel_buffer[15][7:0]
+    58/75: $0\pixel_buffer[14][7:0]
+    59/75: $0\pixel_buffer[13][7:0]
+    60/75: $0\pixel_buffer[12][7:0]
+    61/75: $0\pixel_buffer[11][7:0]
+    62/75: $0\pixel_buffer[10][7:0]
+    63/75: $0\pixel_buffer[9][7:0]
+    64/75: $0\pixel_buffer[8][7:0]
+    65/75: $0\pixel_buffer[7][7:0]
+    66/75: $0\pixel_buffer[6][7:0]
+    67/75: $0\pixel_buffer[5][7:0]
+    68/75: $0\pixel_buffer[4][7:0]
+    69/75: $0\pixel_buffer[3][7:0]
+    70/75: $0\pixel_buffer[2][7:0]
+    71/75: $0\pixel_buffer[1][7:0]
+    72/75: $0\pixel_buffer[0][7:0]
+    73/75: $0\fc_mac_select[0:0]
+    74/75: $0\pixel_count[6:0]
+    75/75: $0\state[2:0]
+Creating decoders for process `\cnn_top.$proc$rtl/cnn_top.sv:447$243'.
+     1/2: $1\pixel_ready[0:0]
+     2/2: $0\pixel_ready[0:0]
+Creating decoders for process `\argmax.$proc$rtl/argmax.sv:75$224'.
+     1/5: $0\best_class[3:0]
+     2/5: $0\class_out[3:0]
+     3/5: $0\best_score[31:0]
+     4/5: $0\score_count[3:0]
+     5/5: $0\state[1:0]
+Creating decoders for process `\fully_connected.$proc$rtl/fully_connected.sv:31$217'.
+     1/2: $1$mem2reg_rd$\score_buffer$rtl/fully_connected.sv:199$173_DATA[31:0]$219
+     2/2: $0$mem2reg_rd$\score_buffer$rtl/fully_connected.sv:199$173_DATA[31:0]$218
+Creating decoders for process `\fully_connected.$proc$rtl/fully_connected.sv:31$214'.
+     1/2: $1$mem2reg_rd$\feature_buffer$rtl/fully_connected.sv:185$172_DATA[7:0]$216
+     2/2: $0$mem2reg_rd$\feature_buffer$rtl/fully_connected.sv:185$172_DATA[7:0]$215
+Creating decoders for process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+     1/47: $3$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_ADDR[4:0]$202
+     2/47: $3$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_DATA[7:0]$203
+     3/47: $2$mem2reg_wr$\score_buffer$rtl/fully_connected.sv:366$175_DATA[31:0]$200
+     4/47: $2$mem2reg_wr$\score_buffer$rtl/fully_connected.sv:366$175_ADDR[3:0]$199
+     5/47: $2$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_DATA[7:0]$198
+     6/47: $2$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_ADDR[4:0]$197
+     7/47: $1$mem2reg_wr$\score_buffer$rtl/fully_connected.sv:366$175_DATA[31:0]$196
+     8/47: $1$mem2reg_wr$\score_buffer$rtl/fully_connected.sv:366$175_ADDR[3:0]$195
+     9/47: $1$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_DATA[7:0]$194
+    10/47: $1$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_ADDR[4:0]$193
+    11/47: $0$mem2reg_wr$\score_buffer$rtl/fully_connected.sv:366$175_DATA[31:0]$191
+    12/47: $0$mem2reg_wr$\score_buffer$rtl/fully_connected.sv:366$175_ADDR[3:0]$190
+    13/47: $0$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_DATA[7:0]$189
+    14/47: $0$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_ADDR[4:0]$188
+    15/47: $0\score_buffer[9][31:0]
+    16/47: $0\score_buffer[8][31:0]
+    17/47: $0\score_buffer[7][31:0]
+    18/47: $0\score_buffer[6][31:0]
+    19/47: $0\score_buffer[5][31:0]
+    20/47: $0\score_buffer[4][31:0]
+    21/47: $0\score_buffer[3][31:0]
+    22/47: $0\score_buffer[2][31:0]
+    23/47: $0\score_buffer[1][31:0]
+    24/47: $0\score_buffer[0][31:0]
+    25/47: $0\feature_buffer[17][7:0]
+    26/47: $0\feature_buffer[16][7:0]
+    27/47: $0\feature_buffer[15][7:0]
+    28/47: $0\feature_buffer[14][7:0]
+    29/47: $0\feature_buffer[13][7:0]
+    30/47: $0\feature_buffer[12][7:0]
+    31/47: $0\feature_buffer[11][7:0]
+    32/47: $0\feature_buffer[10][7:0]
+    33/47: $0\feature_buffer[9][7:0]
+    34/47: $0\feature_buffer[8][7:0]
+    35/47: $0\feature_buffer[7][7:0]
+    36/47: $0\feature_buffer[6][7:0]
+    37/47: $0\feature_buffer[5][7:0]
+    38/47: $0\feature_buffer[4][7:0]
+    39/47: $0\feature_buffer[3][7:0]
+    40/47: $0\feature_buffer[2][7:0]
+    41/47: $0\feature_buffer[1][7:0]
+    42/47: $0\feature_buffer[0][7:0]
+    43/47: $0\class_index[3:0]
+    44/47: $0\feature_count[4:0]
+    45/47: $0\feature_index[4:0]
+    46/47: $0\score_count[3:0]
+    47/47: $0\state[2:0]
+Creating decoders for process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+     1/85: $4$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_ADDR[6:0]$165
+     2/85: $4$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_DATA[7:0]$166
+     3/85: $3$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_DATA[7:0]$163
+     4/85: $3$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_ADDR[6:0]$162
+     5/85: $2$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_DATA[7:0]$160
+     6/85: $2$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_ADDR[6:0]$159
+     7/85: $1$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_DATA[7:0]$158
+     8/85: $1$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_ADDR[6:0]$157
+     9/85: $0$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_DATA[7:0]$155
+    10/85: $0$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_ADDR[6:0]$154
+    11/85: $0\activation_buffer[71][7:0]
+    12/85: $0\activation_buffer[70][7:0]
+    13/85: $0\activation_buffer[69][7:0]
+    14/85: $0\activation_buffer[68][7:0]
+    15/85: $0\activation_buffer[67][7:0]
+    16/85: $0\activation_buffer[66][7:0]
+    17/85: $0\activation_buffer[65][7:0]
+    18/85: $0\activation_buffer[64][7:0]
+    19/85: $0\activation_buffer[63][7:0]
+    20/85: $0\activation_buffer[62][7:0]
+    21/85: $0\activation_buffer[61][7:0]
+    22/85: $0\activation_buffer[60][7:0]
+    23/85: $0\activation_buffer[59][7:0]
+    24/85: $0\activation_buffer[58][7:0]
+    25/85: $0\activation_buffer[57][7:0]
+    26/85: $0\activation_buffer[56][7:0]
+    27/85: $0\activation_buffer[55][7:0]
+    28/85: $0\activation_buffer[54][7:0]
+    29/85: $0\activation_buffer[53][7:0]
+    30/85: $0\activation_buffer[52][7:0]
+    31/85: $0\activation_buffer[51][7:0]
+    32/85: $0\activation_buffer[50][7:0]
+    33/85: $0\activation_buffer[49][7:0]
+    34/85: $0\activation_buffer[48][7:0]
+    35/85: $0\activation_buffer[47][7:0]
+    36/85: $0\activation_buffer[46][7:0]
+    37/85: $0\activation_buffer[45][7:0]
+    38/85: $0\activation_buffer[44][7:0]
+    39/85: $0\activation_buffer[43][7:0]
+    40/85: $0\activation_buffer[42][7:0]
+    41/85: $0\activation_buffer[41][7:0]
+    42/85: $0\activation_buffer[40][7:0]
+    43/85: $0\activation_buffer[39][7:0]
+    44/85: $0\activation_buffer[38][7:0]
+    45/85: $0\activation_buffer[37][7:0]
+    46/85: $0\activation_buffer[36][7:0]
+    47/85: $0\activation_buffer[35][7:0]
+    48/85: $0\activation_buffer[34][7:0]
+    49/85: $0\activation_buffer[33][7:0]
+    50/85: $0\activation_buffer[32][7:0]
+    51/85: $0\activation_buffer[31][7:0]
+    52/85: $0\activation_buffer[30][7:0]
+    53/85: $0\activation_buffer[29][7:0]
+    54/85: $0\activation_buffer[28][7:0]
+    55/85: $0\activation_buffer[27][7:0]
+    56/85: $0\activation_buffer[26][7:0]
+    57/85: $0\activation_buffer[25][7:0]
+    58/85: $0\activation_buffer[24][7:0]
+    59/85: $0\activation_buffer[23][7:0]
+    60/85: $0\activation_buffer[22][7:0]
+    61/85: $0\activation_buffer[21][7:0]
+    62/85: $0\activation_buffer[20][7:0]
+    63/85: $0\activation_buffer[19][7:0]
+    64/85: $0\activation_buffer[18][7:0]
+    65/85: $0\activation_buffer[17][7:0]
+    66/85: $0\activation_buffer[16][7:0]
+    67/85: $0\activation_buffer[15][7:0]
+    68/85: $0\activation_buffer[14][7:0]
+    69/85: $0\activation_buffer[13][7:0]
+    70/85: $0\activation_buffer[12][7:0]
+    71/85: $0\activation_buffer[11][7:0]
+    72/85: $0\activation_buffer[10][7:0]
+    73/85: $0\activation_buffer[9][7:0]
+    74/85: $0\activation_buffer[8][7:0]
+    75/85: $0\activation_buffer[7][7:0]
+    76/85: $0\activation_buffer[6][7:0]
+    77/85: $0\activation_buffer[5][7:0]
+    78/85: $0\activation_buffer[4][7:0]
+    79/85: $0\activation_buffer[3][7:0]
+    80/85: $0\activation_buffer[2][7:0]
+    81/85: $0\activation_buffer[1][7:0]
+    82/85: $0\activation_buffer[0][7:0]
+    83/85: $0\output_count[4:0]
+    84/85: $0\input_count[6:0]
+    85/85: $0\state[0:0]
+Creating decoders for process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+     1/26: $3\maximum_value[7:0]
+     2/26: $2\maximum_value[7:0]
+     3/26: $1\maximum_value[7:0]
+     4/26: $1$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:153$121_DATA[7:0]$149
+     5/26: $1$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:151$120_DATA[7:0]$147
+     6/26: $1$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:149$119_DATA[7:0]$145
+     7/26: $1$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:147$118_DATA[7:0]$143
+     8/26: $0\out_data[7:0]
+     9/26: $0\maximum_value[7:0]
+    10/26: $0\value_3[7:0]
+    11/26: $0$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:153$121_DATA[7:0]$133
+    12/26: $0$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:153$121_ADDR[6:0]$132
+    13/26: $0\value_2[7:0]
+    14/26: $0$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:151$120_DATA[7:0]$131
+    15/26: $0$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:151$120_ADDR[6:0]$130
+    16/26: $0\value_1[7:0]
+    17/26: $0$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:149$119_DATA[7:0]$129
+    18/26: $0$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:149$119_ADDR[6:0]$128
+    19/26: $0\value_0[7:0]
+    20/26: $0$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:147$118_DATA[7:0]$127
+    21/26: $0$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:147$118_ADDR[6:0]$126
+    22/26: $0\base_index[31:0]
+    23/26: $0\pool_x[31:0]
+    24/26: $0\pool_y[31:0]
+    25/26: $0\channel[31:0]
+    26/26: $0\output_count_int[31:0]
+Creating decoders for process `\relu.$proc$rtl/relu.sv:240$75'.
+     1/35: $4$func$\relu_requantize$rtl/relu.sv:271$72$\relu_requantize[7:0]$117
+     2/35: $5$func$\relu_requantize$rtl/relu.sv:271$72$\rounded_value[63:0]$114
+     3/35: $4$func$\relu_requantize$rtl/relu.sv:271$72$\rounded_value[63:0]$110
+     4/35: $4$func$\relu_requantize$rtl/relu.sv:271$72$\positive_accumulator[63:0]$106
+     5/35: $3$func$\relu_requantize$rtl/relu.sv:271$72$\relu_requantize[7:0]$100
+     6/35: $3$func$\relu_requantize$rtl/relu.sv:271$72$\rounded_value[63:0]$104
+     7/35: $3$func$\relu_requantize$rtl/relu.sv:271$72$\remainder[30:0]$103
+     8/35: $3$func$\relu_requantize$rtl/relu.sv:271$72$\quotient[63:0]$99
+     9/35: $3$func$\relu_requantize$rtl/relu.sv:271$72$\product[63:0]$98
+    10/35: $3$func$\relu_requantize$rtl/relu.sv:271$72$\positive_accumulator[63:0]$102
+    11/35: $3$func$\relu_requantize$rtl/relu.sv:271$72$\accumulator[31:0]$101
+    12/35: $2$func$\relu_requantize$rtl/relu.sv:271$72$\rounded_value[63:0]$97
+    13/35: $2$func$\relu_requantize$rtl/relu.sv:271$72$\remainder[30:0]$96
+    14/35: $2$func$\relu_requantize$rtl/relu.sv:271$72$\positive_accumulator[63:0]$95
+    15/35: $2$func$\relu_requantize$rtl/relu.sv:271$72$\accumulator[31:0]$94
+    16/35: $2$func$\relu_requantize$rtl/relu.sv:271$72$\relu_requantize[7:0]$93
+    17/35: $2$func$\relu_requantize$rtl/relu.sv:271$72$\quotient[63:0]$92
+    18/35: $2$func$\relu_requantize$rtl/relu.sv:271$72$\product[63:0]$91
+    19/35: $1$func$\relu_requantize$rtl/relu.sv:271$72$\rounded_value[63:0]$90
+    20/35: $1$func$\relu_requantize$rtl/relu.sv:271$72$\remainder[30:0]$89
+    21/35: $1$func$\relu_requantize$rtl/relu.sv:271$72$\positive_accumulator[63:0]$88
+    22/35: $1$func$\relu_requantize$rtl/relu.sv:271$72$\accumulator[31:0]$87
+    23/35: $1$func$\relu_requantize$rtl/relu.sv:271$72$\relu_requantize[7:0]$86
+    24/35: $1$func$\relu_requantize$rtl/relu.sv:271$72$\quotient[63:0]$85
+    25/35: $1$func$\relu_requantize$rtl/relu.sv:271$72$\product[63:0]$84
+    26/35: $0$func$\relu_requantize$rtl/relu.sv:271$72$\rounded_value[63:0]$82
+    27/35: $0$func$\relu_requantize$rtl/relu.sv:271$72$\remainder[30:0]$81
+    28/35: $0$func$\relu_requantize$rtl/relu.sv:271$72$\positive_accumulator[63:0]$80
+    29/35: $0$func$\relu_requantize$rtl/relu.sv:271$72$\accumulator[31:0]$79
+    30/35: $0$func$\relu_requantize$rtl/relu.sv:271$72$\relu_requantize[7:0]$78
+    31/35: $0$func$\relu_requantize$rtl/relu.sv:271$72$\quotient[63:0]$77
+    32/35: $0$func$\relu_requantize$rtl/relu.sv:271$72$\product[63:0]$76
+    33/35: $0\out_data[7:0]
+    34/35: $0\out_index[6:0]
+    35/35: $0\out_valid[0:0]
+Creating decoders for process `\convolution.$proc$rtl/convolution.sv:148$61'.
+     1/6: $0\kx[1:0]
+     2/6: $0\ky[1:0]
+     3/6: $0\out_x[2:0]
+     4/6: $0\out_y[2:0]
+     5/6: $0\out_channel[0:0]
+     6/6: $0\state[2:0]
+Creating decoders for process `\convolution.$proc$rtl/convolution.sv:75$40'.
+     1/22: $5\next_state[2:0]
+     2/22: $4\next_state[2:0]
+     3/22: $3\next_state[2:0]
+     4/22: $2\next_state[2:0]
+     5/22: $1\next_state[2:0]
+     6/22: $1\done[0:0]
+     7/22: $1\mac_acc_load[0:0]
+     8/22: $1\out_valid[0:0]
+     9/22: $1\mac_en[0:0]
+    10/22: $0\next_state[2:0]
+    11/22: $0\done[0:0]
+    12/22: $0\mac_acc_load[0:0]
+    13/22: $0\out_valid[0:0]
+    14/22: $0\mac_en[0:0]
+    15/22: $0\out_data[31:0]
+    16/22: $0\mac_operand_b[7:0]
+    17/22: $0\mac_operand_a[7:0]
+    18/22: $0\mac_acc_load_data[31:0]
+    19/22: $0\out_index[6:0]
+    20/22: $0\conv_b_addr[1:0]
+    21/22: $0\conv_w_addr[4:0]
+    22/22: $0\pixel_addr[5:0]
+Creating decoders for process `\mac_unit.$proc$rtl/mac_unit.sv:82$38'.
+     1/1: $0\acc_out[31:0]
+Creating decoders for process `\mac_unit.$proc$rtl/mac_unit.sv:63$35'.
+     1/5: $0\acc_next[31:0]
+     2/5: $0\product_int32[31:0]
+     3/5: $0\product_int16[15:0]
+     4/5: $0\operand_b_ext[15:0]
+     5/5: $0\operand_a_ext[15:0]
+Creating decoders for process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+     1/180: $0\fc_w_mem[179][7:0]
+     2/180: $0\fc_w_mem[178][7:0]
+     3/180: $0\fc_w_mem[177][7:0]
+     4/180: $0\fc_w_mem[176][7:0]
+     5/180: $0\fc_w_mem[175][7:0]
+     6/180: $0\fc_w_mem[174][7:0]
+     7/180: $0\fc_w_mem[173][7:0]
+     8/180: $0\fc_w_mem[172][7:0]
+     9/180: $0\fc_w_mem[171][7:0]
+    10/180: $0\fc_w_mem[170][7:0]
+    11/180: $0\fc_w_mem[169][7:0]
+    12/180: $0\fc_w_mem[168][7:0]
+    13/180: $0\fc_w_mem[167][7:0]
+    14/180: $0\fc_w_mem[166][7:0]
+    15/180: $0\fc_w_mem[165][7:0]
+    16/180: $0\fc_w_mem[164][7:0]
+    17/180: $0\fc_w_mem[163][7:0]
+    18/180: $0\fc_w_mem[162][7:0]
+    19/180: $0\fc_w_mem[161][7:0]
+    20/180: $0\fc_w_mem[160][7:0]
+    21/180: $0\fc_w_mem[159][7:0]
+    22/180: $0\fc_w_mem[158][7:0]
+    23/180: $0\fc_w_mem[157][7:0]
+    24/180: $0\fc_w_mem[156][7:0]
+    25/180: $0\fc_w_mem[155][7:0]
+    26/180: $0\fc_w_mem[154][7:0]
+    27/180: $0\fc_w_mem[153][7:0]
+    28/180: $0\fc_w_mem[152][7:0]
+    29/180: $0\fc_w_mem[151][7:0]
+    30/180: $0\fc_w_mem[150][7:0]
+    31/180: $0\fc_w_mem[149][7:0]
+    32/180: $0\fc_w_mem[148][7:0]
+    33/180: $0\fc_w_mem[147][7:0]
+    34/180: $0\fc_w_mem[146][7:0]
+    35/180: $0\fc_w_mem[145][7:0]
+    36/180: $0\fc_w_mem[144][7:0]
+    37/180: $0\fc_w_mem[143][7:0]
+    38/180: $0\fc_w_mem[142][7:0]
+    39/180: $0\fc_w_mem[141][7:0]
+    40/180: $0\fc_w_mem[140][7:0]
+    41/180: $0\fc_w_mem[139][7:0]
+    42/180: $0\fc_w_mem[138][7:0]
+    43/180: $0\fc_w_mem[137][7:0]
+    44/180: $0\fc_w_mem[136][7:0]
+    45/180: $0\fc_w_mem[135][7:0]
+    46/180: $0\fc_w_mem[134][7:0]
+    47/180: $0\fc_w_mem[133][7:0]
+    48/180: $0\fc_w_mem[132][7:0]
+    49/180: $0\fc_w_mem[131][7:0]
+    50/180: $0\fc_w_mem[130][7:0]
+    51/180: $0\fc_w_mem[129][7:0]
+    52/180: $0\fc_w_mem[128][7:0]
+    53/180: $0\fc_w_mem[127][7:0]
+    54/180: $0\fc_w_mem[126][7:0]
+    55/180: $0\fc_w_mem[125][7:0]
+    56/180: $0\fc_w_mem[124][7:0]
+    57/180: $0\fc_w_mem[123][7:0]
+    58/180: $0\fc_w_mem[122][7:0]
+    59/180: $0\fc_w_mem[121][7:0]
+    60/180: $0\fc_w_mem[120][7:0]
+    61/180: $0\fc_w_mem[119][7:0]
+    62/180: $0\fc_w_mem[118][7:0]
+    63/180: $0\fc_w_mem[117][7:0]
+    64/180: $0\fc_w_mem[116][7:0]
+    65/180: $0\fc_w_mem[115][7:0]
+    66/180: $0\fc_w_mem[114][7:0]
+    67/180: $0\fc_w_mem[113][7:0]
+    68/180: $0\fc_w_mem[112][7:0]
+    69/180: $0\fc_w_mem[111][7:0]
+    70/180: $0\fc_w_mem[110][7:0]
+    71/180: $0\fc_w_mem[109][7:0]
+    72/180: $0\fc_w_mem[108][7:0]
+    73/180: $0\fc_w_mem[107][7:0]
+    74/180: $0\fc_w_mem[106][7:0]
+    75/180: $0\fc_w_mem[105][7:0]
+    76/180: $0\fc_w_mem[104][7:0]
+    77/180: $0\fc_w_mem[103][7:0]
+    78/180: $0\fc_w_mem[102][7:0]
+    79/180: $0\fc_w_mem[101][7:0]
+    80/180: $0\fc_w_mem[100][7:0]
+    81/180: $0\fc_w_mem[99][7:0]
+    82/180: $0\fc_w_mem[98][7:0]
+    83/180: $0\fc_w_mem[97][7:0]
+    84/180: $0\fc_w_mem[96][7:0]
+    85/180: $0\fc_w_mem[95][7:0]
+    86/180: $0\fc_w_mem[94][7:0]
+    87/180: $0\fc_w_mem[93][7:0]
+    88/180: $0\fc_w_mem[92][7:0]
+    89/180: $0\fc_w_mem[91][7:0]
+    90/180: $0\fc_w_mem[90][7:0]
+    91/180: $0\fc_w_mem[89][7:0]
+    92/180: $0\fc_w_mem[88][7:0]
+    93/180: $0\fc_w_mem[87][7:0]
+    94/180: $0\fc_w_mem[86][7:0]
+    95/180: $0\fc_w_mem[85][7:0]
+    96/180: $0\fc_w_mem[84][7:0]
+    97/180: $0\fc_w_mem[83][7:0]
+    98/180: $0\fc_w_mem[82][7:0]
+    99/180: $0\fc_w_mem[81][7:0]
+   100/180: $0\fc_w_mem[80][7:0]
+   101/180: $0\fc_w_mem[79][7:0]
+   102/180: $0\fc_w_mem[78][7:0]
+   103/180: $0\fc_w_mem[77][7:0]
+   104/180: $0\fc_w_mem[76][7:0]
+   105/180: $0\fc_w_mem[75][7:0]
+   106/180: $0\fc_w_mem[74][7:0]
+   107/180: $0\fc_w_mem[73][7:0]
+   108/180: $0\fc_w_mem[72][7:0]
+   109/180: $0\fc_w_mem[71][7:0]
+   110/180: $0\fc_w_mem[70][7:0]
+   111/180: $0\fc_w_mem[69][7:0]
+   112/180: $0\fc_w_mem[68][7:0]
+   113/180: $0\fc_w_mem[67][7:0]
+   114/180: $0\fc_w_mem[66][7:0]
+   115/180: $0\fc_w_mem[65][7:0]
+   116/180: $0\fc_w_mem[64][7:0]
+   117/180: $0\fc_w_mem[63][7:0]
+   118/180: $0\fc_w_mem[62][7:0]
+   119/180: $0\fc_w_mem[61][7:0]
+   120/180: $0\fc_w_mem[60][7:0]
+   121/180: $0\fc_w_mem[59][7:0]
+   122/180: $0\fc_w_mem[58][7:0]
+   123/180: $0\fc_w_mem[57][7:0]
+   124/180: $0\fc_w_mem[56][7:0]
+   125/180: $0\fc_w_mem[55][7:0]
+   126/180: $0\fc_w_mem[54][7:0]
+   127/180: $0\fc_w_mem[53][7:0]
+   128/180: $0\fc_w_mem[52][7:0]
+   129/180: $0\fc_w_mem[51][7:0]
+   130/180: $0\fc_w_mem[50][7:0]
+   131/180: $0\fc_w_mem[49][7:0]
+   132/180: $0\fc_w_mem[48][7:0]
+   133/180: $0\fc_w_mem[47][7:0]
+   134/180: $0\fc_w_mem[46][7:0]
+   135/180: $0\fc_w_mem[45][7:0]
+   136/180: $0\fc_w_mem[44][7:0]
+   137/180: $0\fc_w_mem[43][7:0]
+   138/180: $0\fc_w_mem[42][7:0]
+   139/180: $0\fc_w_mem[41][7:0]
+   140/180: $0\fc_w_mem[40][7:0]
+   141/180: $0\fc_w_mem[39][7:0]
+   142/180: $0\fc_w_mem[38][7:0]
+   143/180: $0\fc_w_mem[37][7:0]
+   144/180: $0\fc_w_mem[36][7:0]
+   145/180: $0\fc_w_mem[35][7:0]
+   146/180: $0\fc_w_mem[34][7:0]
+   147/180: $0\fc_w_mem[33][7:0]
+   148/180: $0\fc_w_mem[32][7:0]
+   149/180: $0\fc_w_mem[31][7:0]
+   150/180: $0\fc_w_mem[30][7:0]
+   151/180: $0\fc_w_mem[29][7:0]
+   152/180: $0\fc_w_mem[28][7:0]
+   153/180: $0\fc_w_mem[27][7:0]
+   154/180: $0\fc_w_mem[26][7:0]
+   155/180: $0\fc_w_mem[25][7:0]
+   156/180: $0\fc_w_mem[24][7:0]
+   157/180: $0\fc_w_mem[23][7:0]
+   158/180: $0\fc_w_mem[22][7:0]
+   159/180: $0\fc_w_mem[21][7:0]
+   160/180: $0\fc_w_mem[20][7:0]
+   161/180: $0\fc_w_mem[19][7:0]
+   162/180: $0\fc_w_mem[18][7:0]
+   163/180: $0\fc_w_mem[17][7:0]
+   164/180: $0\fc_w_mem[16][7:0]
+   165/180: $0\fc_w_mem[15][7:0]
+   166/180: $0\fc_w_mem[14][7:0]
+   167/180: $0\fc_w_mem[13][7:0]
+   168/180: $0\fc_w_mem[12][7:0]
+   169/180: $0\fc_w_mem[11][7:0]
+   170/180: $0\fc_w_mem[10][7:0]
+   171/180: $0\fc_w_mem[9][7:0]
+   172/180: $0\fc_w_mem[8][7:0]
+   173/180: $0\fc_w_mem[7][7:0]
+   174/180: $0\fc_w_mem[6][7:0]
+   175/180: $0\fc_w_mem[5][7:0]
+   176/180: $0\fc_w_mem[4][7:0]
+   177/180: $0\fc_w_mem[3][7:0]
+   178/180: $0\fc_w_mem[2][7:0]
+   179/180: $0\fc_w_mem[1][7:0]
+   180/180: $0\fc_w_mem[0][7:0]
+Creating decoders for process `\weight_rom.$proc$rtl/weight_rom.sv:18$32'.
+     1/2: $0\conv_b_mem[1][31:0]
+     2/2: $0\conv_b_mem[0][31:0]
+Creating decoders for process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+     1/18: $0\conv_w_mem[17][7:0]
+     2/18: $0\conv_w_mem[16][7:0]
+     3/18: $0\conv_w_mem[15][7:0]
+     4/18: $0\conv_w_mem[14][7:0]
+     5/18: $0\conv_w_mem[13][7:0]
+     6/18: $0\conv_w_mem[12][7:0]
+     7/18: $0\conv_w_mem[11][7:0]
+     8/18: $0\conv_w_mem[10][7:0]
+     9/18: $0\conv_w_mem[9][7:0]
+    10/18: $0\conv_w_mem[8][7:0]
+    11/18: $0\conv_w_mem[7][7:0]
+    12/18: $0\conv_w_mem[6][7:0]
+    13/18: $0\conv_w_mem[5][7:0]
+    14/18: $0\conv_w_mem[4][7:0]
+    15/18: $0\conv_w_mem[3][7:0]
+    16/18: $0\conv_w_mem[2][7:0]
+    17/18: $0\conv_w_mem[1][7:0]
+    18/18: $0\conv_w_mem[0][7:0]
+Creating decoders for process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+     1/10: $0\fc_b_mem[9][31:0]
+     2/10: $0\fc_b_mem[8][31:0]
+     3/10: $0\fc_b_mem[7][31:0]
+     4/10: $0\fc_b_mem[6][31:0]
+     5/10: $0\fc_b_mem[5][31:0]
+     6/10: $0\fc_b_mem[4][31:0]
+     7/10: $0\fc_b_mem[3][31:0]
+     8/10: $0\fc_b_mem[2][31:0]
+     9/10: $0\fc_b_mem[1][31:0]
+    10/10: $0\fc_b_mem[0][31:0]
+Creating decoders for process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+     1/28: $2$mem2reg_rd$\fc_b_mem$rtl/weight_rom.sv:100$4_DATA[31:0]$29
+     2/28: $1\fc_b_data[31:0]
+     3/28: $1$mem2reg_rd$\fc_b_mem$rtl/weight_rom.sv:100$4_DATA[31:0]$28
+     4/28: $1$mem2reg_rd$\fc_b_mem$rtl/weight_rom.sv:100$4_ADDR[3:0]$27
+     5/28: $2$mem2reg_rd$\fc_w_mem$rtl/weight_rom.sv:95$3_DATA[7:0]$25
+     6/28: $1\fc_w_data[7:0]
+     7/28: $1$mem2reg_rd$\fc_w_mem$rtl/weight_rom.sv:95$3_DATA[7:0]$24
+     8/28: $1$mem2reg_rd$\fc_w_mem$rtl/weight_rom.sv:95$3_ADDR[7:0]$23
+     9/28: $2$mem2reg_rd$\conv_b_mem$rtl/weight_rom.sv:90$2_DATA[31:0]$21
+    10/28: $1\conv_b_data[31:0]
+    11/28: $1$mem2reg_rd$\conv_b_mem$rtl/weight_rom.sv:90$2_DATA[31:0]$20
+    12/28: $1$mem2reg_rd$\conv_b_mem$rtl/weight_rom.sv:90$2_ADDR[0:0]$19
+    13/28: $2$mem2reg_rd$\conv_w_mem$rtl/weight_rom.sv:85$1_DATA[7:0]$17
+    14/28: $1\conv_w_data[7:0]
+    15/28: $1$mem2reg_rd$\conv_w_mem$rtl/weight_rom.sv:85$1_DATA[7:0]$16
+    16/28: $1$mem2reg_rd$\conv_w_mem$rtl/weight_rom.sv:85$1_ADDR[4:0]$15
+    17/28: $0$mem2reg_rd$\fc_b_mem$rtl/weight_rom.sv:100$4_DATA[31:0]$13
+    18/28: $0$mem2reg_rd$\fc_b_mem$rtl/weight_rom.sv:100$4_ADDR[3:0]$12
+    19/28: $0\fc_b_data[31:0]
+    20/28: $0$mem2reg_rd$\fc_w_mem$rtl/weight_rom.sv:95$3_DATA[7:0]$11
+    21/28: $0$mem2reg_rd$\fc_w_mem$rtl/weight_rom.sv:95$3_ADDR[7:0]$10
+    22/28: $0\fc_w_data[7:0]
+    23/28: $0$mem2reg_rd$\conv_b_mem$rtl/weight_rom.sv:90$2_DATA[31:0]$9
+    24/28: $0$mem2reg_rd$\conv_b_mem$rtl/weight_rom.sv:90$2_ADDR[0:0]$8
+    25/28: $0\conv_b_data[31:0]
+    26/28: $0$mem2reg_rd$\conv_w_mem$rtl/weight_rom.sv:85$1_DATA[7:0]$7
+    27/28: $0$mem2reg_rd$\conv_w_mem$rtl/weight_rom.sv:85$1_ADDR[4:0]$6
+    28/28: $0\conv_w_data[7:0]
+
+10.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\cnn_top.$mem2reg_rd$\pixel_buffer$rtl/cnn_top.sv:265$235_DATA' from process `\cnn_top.$proc$rtl/cnn_top.sv:20$267'.
+No latch inferred for signal `\cnn_top.\pixel_ready' from process `\cnn_top.$proc$rtl/cnn_top.sv:447$243'.
+No latch inferred for signal `\fully_connected.$mem2reg_rd$\score_buffer$rtl/fully_connected.sv:199$173_DATA' from process `\fully_connected.$proc$rtl/fully_connected.sv:31$217'.
+No latch inferred for signal `\fully_connected.$mem2reg_rd$\feature_buffer$rtl/fully_connected.sv:185$172_DATA' from process `\fully_connected.$proc$rtl/fully_connected.sv:31$214'.
+No latch inferred for signal `\max_pool.\out_data' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\value_1' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\value_0' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\pool_y' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\pool_x' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\base_index' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\output_count_int' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\channel' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\value_2' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\value_3' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.\maximum_value' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:147$118_ADDR' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:147$118_DATA' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:149$119_ADDR' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:149$119_DATA' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:151$120_ADDR' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:151$120_DATA' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:153$121_ADDR' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\max_pool.$mem2reg_rd$\activation_buffer$rtl/max_pool.sv:153$121_DATA' from process `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+No latch inferred for signal `\convolution.\conv_b_addr' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\conv_w_addr' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\mac_en' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\pixel_addr' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\out_valid' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\mac_acc_load_data' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\mac_operand_a' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\mac_operand_b' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\mac_acc_load' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\out_index' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\out_data' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\done' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\convolution.\next_state' from process `\convolution.$proc$rtl/convolution.sv:75$40'.
+No latch inferred for signal `\mac_unit.\operand_a_ext' from process `\mac_unit.$proc$rtl/mac_unit.sv:63$35'.
+No latch inferred for signal `\mac_unit.\operand_b_ext' from process `\mac_unit.$proc$rtl/mac_unit.sv:63$35'.
+No latch inferred for signal `\mac_unit.\product_int16' from process `\mac_unit.$proc$rtl/mac_unit.sv:63$35'.
+No latch inferred for signal `\mac_unit.\product_int32' from process `\mac_unit.$proc$rtl/mac_unit.sv:63$35'.
+No latch inferred for signal `\mac_unit.\acc_next' from process `\mac_unit.$proc$rtl/mac_unit.sv:63$35'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[0]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[1]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[2]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[3]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[4]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[5]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[6]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[7]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[8]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[9]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[10]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[11]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[12]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[13]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[14]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[15]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[16]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[17]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[18]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[19]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[20]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[21]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[22]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[23]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[24]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[25]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[26]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[27]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[28]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[29]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[30]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[31]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[32]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[33]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[34]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[35]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[36]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[37]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[38]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[39]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[40]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[41]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[42]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[43]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[44]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[45]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[46]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[47]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[48]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[49]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[50]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[51]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[52]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[53]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[54]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[55]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[56]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[57]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[58]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[59]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[60]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[61]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[62]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[63]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[64]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[65]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[66]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[67]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[68]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[69]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[70]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[71]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[72]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[73]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[74]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[75]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[76]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[77]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[78]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[79]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[80]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[81]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[82]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[83]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[84]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[85]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[86]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[87]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[88]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[89]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[90]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[91]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[92]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[93]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[94]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[95]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[96]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[97]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[98]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[99]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[100]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[101]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[102]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[103]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[104]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[105]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[106]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[107]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[108]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[109]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[110]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[111]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[112]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[113]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[114]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[115]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[116]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[117]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[118]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[119]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[120]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[121]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[122]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[123]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[124]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[125]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[126]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[127]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[128]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[129]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[130]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[131]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[132]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[133]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[134]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[135]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[136]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[137]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[138]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[139]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[140]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[141]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[142]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[143]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[144]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[145]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[146]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[147]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[148]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[149]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[150]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[151]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[152]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[153]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[154]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[155]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[156]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[157]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[158]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[159]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[160]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[161]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[162]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[163]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[164]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[165]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[166]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[167]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[168]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[169]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[170]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[171]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[172]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[173]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[174]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[175]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[176]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[177]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[178]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\fc_w_mem[179]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+No latch inferred for signal `\weight_rom.\conv_b_mem[0]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$32'.
+No latch inferred for signal `\weight_rom.\conv_b_mem[1]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$32'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[0]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[1]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[2]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[3]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[4]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[5]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[6]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[7]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[8]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[9]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[10]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[11]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[12]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[13]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[14]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[15]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[16]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\conv_w_mem[17]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[0]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[1]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[2]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[3]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[4]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[5]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[6]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[7]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[8]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_mem[9]' from process `\weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+No latch inferred for signal `\weight_rom.\fc_b_data' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.\conv_b_data' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.\conv_w_data' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.\fc_w_data' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.$mem2reg_rd$\conv_w_mem$rtl/weight_rom.sv:85$1_ADDR' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.$mem2reg_rd$\conv_w_mem$rtl/weight_rom.sv:85$1_DATA' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.$mem2reg_rd$\conv_b_mem$rtl/weight_rom.sv:90$2_ADDR' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.$mem2reg_rd$\conv_b_mem$rtl/weight_rom.sv:90$2_DATA' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.$mem2reg_rd$\fc_w_mem$rtl/weight_rom.sv:95$3_ADDR' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.$mem2reg_rd$\fc_w_mem$rtl/weight_rom.sv:95$3_DATA' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.$mem2reg_rd$\fc_b_mem$rtl/weight_rom.sv:100$4_ADDR' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+No latch inferred for signal `\weight_rom.$mem2reg_rd$\fc_b_mem$rtl/weight_rom.sv:100$4_DATA' from process `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+
+10.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cnn_top.\state' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $adff cell `$procdff$8114' with positive edge clock and negative level reset.
+Creating register for signal `\cnn_top.\pixel_count' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $adff cell `$procdff$8115' with positive edge clock and negative level reset.
+Creating register for signal `\cnn_top.\fc_mac_select' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $adff cell `$procdff$8116' with positive edge clock and negative level reset.
+Creating register for signal `\cnn_top.\pixel_buffer[0]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8117' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[1]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8118' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[2]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8119' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[3]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8120' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[4]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8121' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[5]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8122' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[6]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8123' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[7]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8124' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[8]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8125' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[9]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8126' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[10]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8127' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[11]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8128' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[12]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8129' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[13]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8130' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[14]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8131' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[15]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8132' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[16]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8133' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[17]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8134' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[18]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8135' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[19]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8136' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[20]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8137' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[21]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8138' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[22]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8139' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[23]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8140' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[24]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8141' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[25]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8142' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[26]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8143' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[27]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8144' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[28]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8145' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[29]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8146' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[30]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8147' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[31]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8148' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[32]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8149' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[33]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8150' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[34]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8151' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[35]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8152' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[36]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8153' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[37]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8154' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[38]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8155' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[39]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8156' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[40]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8157' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[41]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8158' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[42]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8159' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[43]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8160' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[44]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8161' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[45]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8162' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[46]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8163' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[47]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8164' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[48]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8165' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[49]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8166' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[50]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8167' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[51]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8168' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[52]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8169' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[53]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8170' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[54]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8171' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[55]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8172' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[56]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8173' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[57]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8174' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[58]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8175' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[59]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8176' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[60]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8177' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[61]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8178' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[62]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8179' with positive edge clock.
+Creating register for signal `\cnn_top.\pixel_buffer[63]' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $dff cell `$procdff$8180' with positive edge clock.
+Creating register for signal `\cnn_top.$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_ADDR' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $adff cell `$procdff$8181' with positive edge clock and negative level reset.
+Creating register for signal `\cnn_top.$mem2reg_wr$\pixel_buffer$rtl/cnn_top.sv:512$236_DATA' using process `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+  created $adff cell `$procdff$8182' with positive edge clock and negative level reset.
+Creating register for signal `\argmax.\state' using process `\argmax.$proc$rtl/argmax.sv:75$224'.
+  created $adff cell `$procdff$8183' with positive edge clock and negative level reset.
+Creating register for signal `\argmax.\score_count' using process `\argmax.$proc$rtl/argmax.sv:75$224'.
+  created $adff cell `$procdff$8184' with positive edge clock and negative level reset.
+Creating register for signal `\argmax.\best_score' using process `\argmax.$proc$rtl/argmax.sv:75$224'.
+  created $adff cell `$procdff$8185' with positive edge clock and negative level reset.
+Creating register for signal `\argmax.\class_out' using process `\argmax.$proc$rtl/argmax.sv:75$224'.
+  created $adff cell `$procdff$8186' with positive edge clock and negative level reset.
+Creating register for signal `\argmax.\best_class' using process `\argmax.$proc$rtl/argmax.sv:75$224'.
+  created $adff cell `$procdff$8187' with positive edge clock and negative level reset.
+Creating register for signal `\fully_connected.\state' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $adff cell `$procdff$8188' with positive edge clock and negative level reset.
+Creating register for signal `\fully_connected.\score_count' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $adff cell `$procdff$8189' with positive edge clock and negative level reset.
+Creating register for signal `\fully_connected.\feature_index' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $adff cell `$procdff$8190' with positive edge clock and negative level reset.
+Creating register for signal `\fully_connected.\feature_count' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $adff cell `$procdff$8191' with positive edge clock and negative level reset.
+Creating register for signal `\fully_connected.\class_index' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $adff cell `$procdff$8192' with positive edge clock and negative level reset.
+Creating register for signal `\fully_connected.\feature_buffer[0]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8193' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[1]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8194' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[2]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8195' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[3]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8196' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[4]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8197' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[5]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8198' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[6]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8199' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[7]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8200' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[8]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8201' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[9]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8202' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[10]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8203' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[11]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8204' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[12]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8205' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[13]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8206' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[14]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8207' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[15]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8208' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[16]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8209' with positive edge clock.
+Creating register for signal `\fully_connected.\feature_buffer[17]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8210' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[0]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8211' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[1]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8212' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[2]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8213' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[3]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8214' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[4]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8215' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[5]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8216' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[6]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8217' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[7]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8218' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[8]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8219' with positive edge clock.
+Creating register for signal `\fully_connected.\score_buffer[9]' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $dff cell `$procdff$8220' with positive edge clock.
+Creating register for signal `\fully_connected.$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_ADDR' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $adff cell `$procdff$8221' with positive edge clock and negative level reset.
+Creating register for signal `\fully_connected.$mem2reg_wr$\feature_buffer$rtl/fully_connected.sv:284$174_DATA' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $adff cell `$procdff$8222' with positive edge clock and negative level reset.
+Creating register for signal `\fully_connected.$mem2reg_wr$\score_buffer$rtl/fully_connected.sv:366$175_ADDR' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $adff cell `$procdff$8223' with positive edge clock and negative level reset.
+Creating register for signal `\fully_connected.$mem2reg_wr$\score_buffer$rtl/fully_connected.sv:366$175_DATA' using process `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+  created $adff cell `$procdff$8224' with positive edge clock and negative level reset.
+Creating register for signal `\max_pool.\state' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $adff cell `$procdff$8225' with positive edge clock and negative level reset.
+Creating register for signal `\max_pool.\input_count' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $adff cell `$procdff$8226' with positive edge clock and negative level reset.
+Creating register for signal `\max_pool.\output_count' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $adff cell `$procdff$8227' with positive edge clock and negative level reset.
+Creating register for signal `\max_pool.\activation_buffer[0]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8228' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[1]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8229' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[2]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8230' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[3]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8231' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[4]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8232' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[5]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8233' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[6]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8234' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[7]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8235' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[8]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8236' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[9]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8237' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[10]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8238' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[11]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8239' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[12]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8240' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[13]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8241' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[14]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8242' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[15]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8243' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[16]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8244' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[17]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8245' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[18]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8246' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[19]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8247' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[20]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8248' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[21]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8249' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[22]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8250' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[23]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8251' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[24]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8252' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[25]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8253' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[26]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8254' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[27]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8255' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[28]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8256' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[29]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8257' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[30]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8258' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[31]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8259' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[32]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8260' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[33]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8261' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[34]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8262' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[35]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8263' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[36]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8264' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[37]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8265' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[38]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8266' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[39]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8267' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[40]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8268' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[41]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8269' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[42]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8270' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[43]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8271' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[44]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8272' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[45]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8273' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[46]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8274' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[47]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8275' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[48]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8276' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[49]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8277' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[50]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8278' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[51]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8279' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[52]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8280' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[53]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8281' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[54]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8282' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[55]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8283' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[56]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8284' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[57]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8285' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[58]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8286' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[59]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8287' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[60]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8288' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[61]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8289' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[62]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8290' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[63]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8291' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[64]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8292' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[65]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8293' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[66]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8294' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[67]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8295' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[68]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8296' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[69]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8297' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[70]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8298' with positive edge clock.
+Creating register for signal `\max_pool.\activation_buffer[71]' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $dff cell `$procdff$8299' with positive edge clock.
+Creating register for signal `\max_pool.$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_ADDR' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $adff cell `$procdff$8300' with positive edge clock and negative level reset.
+Creating register for signal `\max_pool.$mem2reg_wr$\activation_buffer$rtl/max_pool.sv:203$122_DATA' using process `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+  created $adff cell `$procdff$8301' with positive edge clock and negative level reset.
+Creating register for signal `\relu.\out_valid' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8302' with positive edge clock and negative level reset.
+Creating register for signal `\relu.\out_index' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8303' with positive edge clock and negative level reset.
+Creating register for signal `\relu.\out_data' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8304' with positive edge clock and negative level reset.
+Creating register for signal `\relu.$func$\relu_requantize$rtl/relu.sv:271$72$\product' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8305' with positive edge clock and negative level reset.
+Creating register for signal `\relu.$func$\relu_requantize$rtl/relu.sv:271$72$\quotient' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8306' with positive edge clock and negative level reset.
+Creating register for signal `\relu.$func$\relu_requantize$rtl/relu.sv:271$72$\relu_requantize' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8307' with positive edge clock and negative level reset.
+Creating register for signal `\relu.$func$\relu_requantize$rtl/relu.sv:271$72$\accumulator' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8308' with positive edge clock and negative level reset.
+Creating register for signal `\relu.$func$\relu_requantize$rtl/relu.sv:271$72$\positive_accumulator' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8309' with positive edge clock and negative level reset.
+Creating register for signal `\relu.$func$\relu_requantize$rtl/relu.sv:271$72$\remainder' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8310' with positive edge clock and negative level reset.
+Creating register for signal `\relu.$func$\relu_requantize$rtl/relu.sv:271$72$\rounded_value' using process `\relu.$proc$rtl/relu.sv:240$75'.
+  created $adff cell `$procdff$8311' with positive edge clock and negative level reset.
+Creating register for signal `\convolution.\state' using process `\convolution.$proc$rtl/convolution.sv:148$61'.
+  created $adff cell `$procdff$8312' with positive edge clock and negative level reset.
+Creating register for signal `\convolution.\out_channel' using process `\convolution.$proc$rtl/convolution.sv:148$61'.
+  created $adff cell `$procdff$8313' with positive edge clock and negative level reset.
+Creating register for signal `\convolution.\out_y' using process `\convolution.$proc$rtl/convolution.sv:148$61'.
+  created $adff cell `$procdff$8314' with positive edge clock and negative level reset.
+Creating register for signal `\convolution.\out_x' using process `\convolution.$proc$rtl/convolution.sv:148$61'.
+  created $adff cell `$procdff$8315' with positive edge clock and negative level reset.
+Creating register for signal `\convolution.\ky' using process `\convolution.$proc$rtl/convolution.sv:148$61'.
+  created $adff cell `$procdff$8316' with positive edge clock and negative level reset.
+Creating register for signal `\convolution.\kx' using process `\convolution.$proc$rtl/convolution.sv:148$61'.
+  created $adff cell `$procdff$8317' with positive edge clock and negative level reset.
+Creating register for signal `\mac_unit.\acc_out' using process `\mac_unit.$proc$rtl/mac_unit.sv:82$38'.
+  created $adff cell `$procdff$8318' with positive edge clock and negative level reset.
+
+10.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cnn_top.$proc$rtl/cnn_top.sv:20$267'.
+Removing empty process `cnn_top.$proc$rtl/cnn_top.sv:20$267'.
+Found and cleaned up 8 empty switches in `\cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+Removing empty process `cnn_top.$proc$rtl/cnn_top.sv:478$252'.
+Found and cleaned up 1 empty switch in `\cnn_top.$proc$rtl/cnn_top.sv:447$243'.
+Removing empty process `cnn_top.$proc$rtl/cnn_top.sv:447$243'.
+Found and cleaned up 6 empty switches in `\argmax.$proc$rtl/argmax.sv:75$224'.
+Removing empty process `argmax.$proc$rtl/argmax.sv:75$224'.
+Found and cleaned up 1 empty switch in `\fully_connected.$proc$rtl/fully_connected.sv:31$217'.
+Removing empty process `fully_connected.$proc$rtl/fully_connected.sv:31$217'.
+Found and cleaned up 1 empty switch in `\fully_connected.$proc$rtl/fully_connected.sv:31$214'.
+Removing empty process `fully_connected.$proc$rtl/fully_connected.sv:31$214'.
+Found and cleaned up 10 empty switches in `\fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+Removing empty process `fully_connected.$proc$rtl/fully_connected.sv:232$187'.
+Found and cleaned up 7 empty switches in `\max_pool.$proc$rtl/max_pool.sv:174$153'.
+Removing empty process `max_pool.$proc$rtl/max_pool.sv:174$153'.
+Found and cleaned up 7 empty switches in `\max_pool.$proc$rtl/max_pool.sv:129$125'.
+Removing empty process `max_pool.$proc$rtl/max_pool.sv:129$125'.
+Found and cleaned up 6 empty switches in `\relu.$proc$rtl/relu.sv:240$75'.
+Removing empty process `relu.$proc$rtl/relu.sv:240$75'.
+Found and cleaned up 6 empty switches in `\convolution.$proc$rtl/convolution.sv:148$61'.
+Removing empty process `convolution.$proc$rtl/convolution.sv:148$61'.
+Found and cleaned up 5 empty switches in `\convolution.$proc$rtl/convolution.sv:75$40'.
+Removing empty process `convolution.$proc$rtl/convolution.sv:75$40'.
+Found and cleaned up 3 empty switches in `\mac_unit.$proc$rtl/mac_unit.sv:82$38'.
+Removing empty process `mac_unit.$proc$rtl/mac_unit.sv:82$38'.
+Removing empty process `mac_unit.$proc$rtl/mac_unit.sv:63$35'.
+Removing empty process `weight_rom.$proc$rtl/weight_rom.sv:18$33'.
+Removing empty process `weight_rom.$proc$rtl/weight_rom.sv:18$32'.
+Removing empty process `weight_rom.$proc$rtl/weight_rom.sv:18$31'.
+Removing empty process `weight_rom.$proc$rtl/weight_rom.sv:18$34'.
+Found and cleaned up 8 empty switches in `\weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+Removing empty process `weight_rom.$proc$rtl/weight_rom.sv:76$5'.
+Cleaned up 70 empty switches.
+
+11. Executing CHECK pass (checking for obvious problems).
+checking module cnn_top..
+checking module argmax..
+checking module fully_connected..
+checking module max_pool..
+checking module relu..
+checking module convolution..
+checking module mac_unit..
+checking module weight_rom..
+found and reported 0 problems.
+
+Warnings: 4 unique messages, 4 total
+End of script. Logfile hash: f248411b3d
+CPU: user 0.29s system 0.02s, MEM: 25.38 MB total, 19.41 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 30% 1x check (0 sec), 23% 16x read_verilog (0 sec), ...

@@ -87,7 +87,7 @@ module weight_rom #(
 
         // Baca bias Conv jika alamat valid (0..1)
         if (conv_b_addr < 2'd2) begin
-            conv_b_data = conv_b_mem[conv_b_addr];
+            conv_b_data = conv_b_mem[conv_b_addr[0]];
         end
 
         // Baca bobot FC jika alamat valid (0..179)
