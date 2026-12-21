@@ -4,13 +4,24 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Large standalone AppImage binary
+*.AppImage
+
 # Simulation outputs & waveforms
+work/
+transcript
+vsim.wlf
+modelsim.ini
 *.vvp
 *.vcd
 !tb/waveforms/*.vcd
 *.fst
 *.lxt
 *.lxt2
+
+# Quartus generated temp databases
+fpga/db/
+fpga/incremental_db/
 
 # OS / Editor
 .DS_Store

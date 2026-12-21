@@ -1,14 +1,14 @@
 {
     "DESIGN_NAME": "cnn_top",
     "VERILOG_FILES": [
-        "dir::../src/mac_unit.sv",
-        "dir::../src/weight_rom.sv",
-        "dir::../src/convolution.sv",
-        "dir::../src/relu.sv",
-        "dir::../src/max_pool.sv",
-        "dir::../src/fully_connected.sv",
-        "dir::../src/argmax.sv",
-        "dir::../src/cnn_top.sv"
+        "dir::../src/weight_rom.v",
+        "dir::../src/mac_unit.v",
+        "dir::../src/convolution.v",
+        "dir::../src/relu.v",
+        "dir::../src/max_pool.v",
+        "dir::../src/fully_connected.v",
+        "dir::../src/argmax.v",
+        "dir::../src/cnn_top.v"
     ],
     "CLOCK_PORT": "clk",
     "CLOCK_PERIOD": 100.0,
@@ -16,5 +16,16 @@
     "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
     "SYNTH_STRATEGY": "AREA 0",
     "PNR_SDC_FILE": "dir::cnn_accelerator/sdc/cnn_impl.sdc",
-    "SIGNOFF_SDC_FILE": "dir::cnn_accelerator/sdc/cnn_signoff.sdc"
+    "SIGNOFF_SDC_FILE": "dir::cnn_accelerator/sdc/cnn_signoff.sdc",
+    "LINTER_DISABLE_WARNINGS_BLACKBOX": [
+        "UNDRIVEN",
+        "UNUSEDSIGNAL",
+        "TIMESCALEMOD"
+    ],
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 35,
+    "DESIGN_REPAIR_MAX_CAP_PCT": 35,
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 25,
+    "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 25,
+    "CTS_SINK_CLUSTERING_SIZE": 8,
+    "WIRE_LENGTH_THRESHOLD": 2000
 }

@@ -1,0 +1,17 @@
+Analysis & Synthesis Status : Successful - Mon Dec 21 09:16:38 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : cnn_top
+Top-level Entity Name : cnn_top
+Family : Cyclone V
+Logic utilization (in ALMs) : N/A
+Total registers : 1206
+Total pins : 24
+Total virtual pins : 0
+Total block memory bits : 126
+Total DSP Blocks : 2
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 0
+Total DLLs : 0
