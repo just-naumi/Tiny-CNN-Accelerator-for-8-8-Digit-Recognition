@@ -71,11 +71,12 @@ Tiny-CNN-Accelerator-for-8-8-Digit-Recognition/
 ├── model/                # Notebook pipeline lengkap & artefak kuantisasi
 │   ├── tiny_cnn_8x8_pipeline.ipynb
 │   └── artifacts/
-├── fpga/                 # Project Quartus Prime 25.1std, wrapper, SDC, bitstream (.sof)
+├── fpga/                 # Project Quartus 25.1std, wrapper DE1-SoC (5CSEMA5F31C6N), SDC, .sof
 │   ├── cnn_fpga_wrapper.v
-│   ├── cnn_top.qpf
-│   ├── cnn_top.qsf
-│   ├── cnn_top.sdc
+│   ├── cnn_top.qpf / .qsf / .sdc
+│   ├── de1_soc_demo_wrapper.v
+│   ├── de1_soc_image_rom.v
+│   ├── de1_soc_demo.qpf / .qsf / .sdc
 │   └── output_files/
 ├── librelane/            # Konfigurasi & hasil final signoff GDSII (Sky130A)
 │   ├── config.json
@@ -145,9 +146,30 @@ Target: **Intel Cyclone V `5CSEMA5F31A7`** (mode `Aggressive Area`, target clock
 | :---: | :---: |
 | ![Quartus Chip Planner](docs/quartus_chip_planner.png) | ![Quartus Fmax Summary](docs/quartus_fmax_summary.png) |
 
-| Setup Summary (Slack `+82.052 ns`) |
-| :---: |
-| ![Quartus Setup Summary](docs/quartus_setup_summary.png) |
+| Setup Summary (Slack `+82.052 ns`) | Wrapper DE1-SoC (`de1_soc_demo_wrapper`) |
+| :---: | :---: |
+| ![Quartus Setup Summary](docs/quartus_setup_summary.png) | ![RTL Viewer Wrapper DE1-SoC](docs/quartus_rtl_viewer_wrapper.png) |
+
+### Demo Live pada Board Terasic DE1-SoC (`5CSEMA5F31C6N`)
+Pengujian langsung di perangkat keras menggunakan project `fpga/de1_soc_demo.qpf` (`50 MHz` onboard clock):
+- **Resource**: `779 / 32,070` ALMs (`2%`), `1,210` register, `31 / 457` pin (`7%`), `2` DSP, `0` PLL
+- **Timing**: Fmax **`74.12 MHz`** (Slow 85 °C) / **`74.98 MHz`** (Slow 0 °C), setup slack **`+6.508 ns`**, hold slack **`+0.172 ns`**
+- **Hasil Uji**: **10/10 digit (`0`–`9`)** diprediksi benar (`HEX5 == HEX0`, `LEDR[0]` *done*, `LEDR[9]` *match*) dalam `1.148` siklus clock (~`23 µs` @ 50 MHz).
+
+| Quartus Programmer (`100% Successful`) | Input Digit `3` — Tekan `KEY1` |
+| :---: | :---: |
+| ![Quartus Programmer DE1-SoC](docs/quartus_programmer_de1_soc_success.png) | ![DE1-SoC Input 3](docs/fpga_de1_soc_demo_input_3_start.jpg) |
+
+| Prediksi Digit `3` — `MATCH` (`LEDR0` & `LEDR9` ON) | Prediksi Digit `9` — `MATCH` (`LEDR0` & `LEDR9` ON) |
+| :---: | :---: |
+| ![DE1-SoC Digit 3 Match](docs/fpga_de1_soc_demo_digit_3_match.jpg) | ![DE1-SoC Digit 9 Match](docs/fpga_de1_soc_demo_digit_9_match.jpg) |
+
+```powershell
+# Compile & upload bitstream demo DE1-SoC (5CSEMA5F31C6N)
+cd fpga
+quartus_sh --flow compile de1_soc_demo
+quartus_pgm -m jtag -o "p;output_files\de1_soc_demo.sof@2"
+```
 
 ---
 
@@ -201,6 +223,7 @@ D:\KLayout\klayout_app.exe -l D:\tmp\sky130A.lyp D:\CNNChipDesign\librelane\runs
 - [x] 8/8 testbench self-checking PASS di ModelSim & Icarus (`tb/`)
 - [x] Sintesis & timing closure Quartus Prime 25.1std (`fpga/`)
 - [x] RTL-to-GDSII signoff bersih di LibreLane Sky130A (`librelane/`)
-- [x] Dokumentasi visual (diagram blok, FSM, ModelSim, Quartus, OpenROAD, GDS 3D)
-- [ ] Pin mapping & demo langsung di board FPGA asli
-- [ ] Laporan akhir BAB I–VII & presentasi W14–16
+- [x] Dokumentasi visual (diagram blok, FSM, ModelSim, Quartus, OpenROAD, GDS 3D, demo FPGA DE1-SoC)
+- [x] Pin mapping & demo langsung di board FPGA asli (Terasic DE1-SoC `5CSEMA5F31C6N`)
+- [x] Draf laporan lengkap BAB I–VII (`docs/Laporan_Akhir_Tiny_CNN_8x8.docx`)
+- [ ] Finalisasi NIM/anggota, Daftar Isi otomatis Word & presentasi W14–16
